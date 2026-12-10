@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translation check · Hindi</title>
+<style>
+:root { --bg:#f5f5f2; --card:#ffffff; --ink:#1c1c1a; --mute:#6b6b66; --line:#deded8;
+        --accent:#2f5d8a; --yes:#2e7d4f; --no:#b3413a; --hi:#fff6d8; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#18181a; --card:#232326; --ink:#ececea; --mute:#a0a09a; --line:#3a3a3f;
+          --accent:#8ab4e0; --yes:#5fbf85; --no:#e8766e; --hi:#3a3520; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+       font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font-size: 1.25rem; margin: 0 0 2px; }
+.sub { color: var(--mute); font-size: .9rem; margin-bottom: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 4px; }
+.bar div { height: 100%; background: var(--accent); width: 0; }
+.top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.count { font-variant-numeric: tabular-nums; color: var(--mute); }
+.pair { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+.cell { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.lab { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-bottom: 4px; }
+.tgt { font-size: 1.2rem; line-height: 1.7; }
+.en { color: var(--mute); font-size: .92rem; margin-top: 6px; }
+.model { background: var(--hi); border-color: var(--accent); margin-bottom: 14px; }
+.btns { display:flex; gap: 12px; flex-wrap: wrap; }
+button { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--card);
+         color: var(--ink); padding: 9px 16px; cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.choice { flex: 1 1 200px; padding: 16px; font-size: 1.1rem; font-weight: 600; border-width: 2px; }
+.choice.yes { border-color: var(--yes); color: var(--yes); }
+.choice.no { border-color: var(--no); color: var(--no); }
+.choice.yes.on { background: var(--yes); color: #fff; }
+.choice.no.on { background: var(--no); color: #fff; }
+kbd { font: .8rem ui-monospace, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; margin-left: 6px; opacity: .8; }
+textarea, input[type=text] { font: inherit; width: 100%; border: 1px solid var(--line); border-radius: 8px;
+         padding: 8px 10px; background: var(--card); color: var(--ink); }
+textarea { min-height: 44px; margin-top: 12px; resize: vertical; }
+.nav { display:flex; justify-content:space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.grid { display:grid; grid-template-columns: repeat(25, 1fr); gap: 3px; margin-top: 10px; }
+.grid button { padding: 0; height: 18px; border-radius: 3px; font-size: 0; }
+.grid .d1 { background: var(--yes); border-color: var(--yes); }
+.grid .d0 { background: var(--no); border-color: var(--no); }
+.grid .cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.warn { color: var(--no); }
+details summary { cursor: pointer; color: var(--accent); }
+ul { padding-left: 1.2em; } li { margin-bottom: 6px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Translation check · Hindi</h1>
+  <div class="sub">100 items · about 30–45 minutes · your progress is saved in this browser</div>
+
+  <section id="start" class="card">
+    <div id="instructions"><p>Each item shows a question and its answer in English, and their translation into Hindi.
+Decide whether the translation is correct.</p>
+<ul>
+<li><b>Correct (1):</b> the Hindi question asks the same thing as the English question, the Hindi
+answer says the same as the English answer, and both are written in correct Hindi.</li>
+<li><b>Incorrect (0):</b> the meaning changed, something is missing or added, the answer no longer
+fits the question, or the text has clear language errors.</li>
+</ul>
+<p>Names, abbreviations and technical terms left in Latin letters are fine if they would normally
+be written that way in Hindi. Different wording is fine as long as the meaning is the same.
+If you mark an item as incorrect, please say briefly what is wrong in the note field.</p>
+<p>Please do not use translation tools or AI assistants.</p></div>
+    <p><b>How it works:</b> click a button or press <kbd>1</kbd> (correct) or <kbd>0</kbd> (incorrect);
+    the next item appears. Use <kbd>←</kbd> <kbd>→</kbd> or the coloured squares to go back and change a label.
+    When all items are labelled, download the result file and send it back.</p>
+    <label for="who"><b>Your name or annotator code</b></label>
+    <input type="text" id="who" autocomplete="off">
+    <div class="nav"><span></span><button class="primary" id="begin">Start</button></div>
+  </section>
+
+  <section id="work" hidden>
+    <div class="card">
+      <div class="top"><span class="count" id="count"></span>
+        <details id="help"><summary>Instructions</summary><div id="help-body"></div></details></div>
+      <div class="bar"><div id="fill"></div></div>
+      <div class="grid" id="grid" aria-label="All items"></div>
+    </div>
+    <div class="card">
+      <div id="item"></div>
+      <div class="btns">
+        <button class="choice no" id="b0">Incorrect <kbd>0</kbd></button>
+        <button class="choice yes" id="b1">Correct <kbd>1</kbd></button>
+      </div>
+      <textarea id="note" placeholder="Note (optional)" aria-label="Note"></textarea>
+      <div class="nav">
+        <button id="prev">← Back</button>
+        <button id="next">Next →</button>
+      </div>
+    </div>
+    <div class="card">
+      <div id="status"></div>
+      <div class="nav"><span></span><button class="primary" id="save">Download result file</button></div>
+      <div id="fallback" hidden>
+        <p>If no file was downloaded, copy all of the text below and send it back:</p>
+        <textarea id="dump" readonly style="min-height:160px"></textarea>
+      </div>
+    </div>
+  </section>
+</main>
+<script id="data" type="application/json">{"task": "translation", "language": "hindi", "name": "Hindi", "lang": "hi", "dir": "ltr", "items": [{"id": "4611", "eq": "What equation represents the total number of fowls purchased?", "ea": "x + y + z = 100", "tq": "कौन सा समीकरण खरीदे गए कुल पक्षियों की संख्या का प्रतिनिधित्व करता है?", "ta": "x + y + z = 100"}, {"id": "5424", "eq": "Who introduced the term voluntarism?", "ea": "Ferdinand TÃ¶nnies", "tq": "किसने स्वैच्छिकतावाद शब्द का प्रयोग किया?", "ta": "फ़र्डिनेंड टॉनीज़ (Ferdinand Tönnies)"}, {"id": "5274", "eq": "What cooperative mode do multiple NFPs operate in?", "ea": "Swarm of NFPs", "tq": "कई एनएफपी किस सहकारी मोड में काम करते हैं?", "ta": "एनएफपी का झुंड"}, {"id": "5210", "eq": "Which belief system rejects redemptive violence?", "ea": "Pacifism", "tq": "कौन-सी विचारधारा मुक्तिदायक हिंसा को अस्वीकार करती है?", "ta": "शांतिवाद"}, {"id": "4857", "eq": "What unique vocabulary did Gisela Colon develop?", "ea": "Organic Minimalism", "tq": "Gisela Colon ने कौन-सी विशिष्ट शब्दावली विकसित की?", "ta": "Organic Minimalism (ऑर्गेनिक मिनिमलिज़्म)"}, {"id": "4817", "eq": "Which group of practitioners formalized the Agile principles?", "ea": "The Agile Alliance", "tq": "किस समूह के प्रैक्टिशनरों ने एजाइल सिद्धांतों को औपचारिक रूप दिया?", "ta": "अजाइल एलायंस"}, {"id": "4084", "eq": "Who proved the incompleteness theorems?", "ea": "Kurt Gödel", "tq": "किसने अपूर्णता प्रमेयों को सिद्ध किया?", "ta": "कर्ट गोडेल"}, {"id": "5275", "eq": "What style of language does Meitei philosophy use?", "ea": "Simple language", "tq": "मैतेई दर्शन किस शैली की भाषा का प्रयोग करता है?", "ta": "सरल भाषा"}, {"id": "5290", "eq": "Who championed the Logic of the Pure Idea?", "ea": "Hegel", "tq": "किसने शुद्ध विचार के तर्क का समर्थन किया?", "ta": "हेगेल"}, {"id": "4769", "eq": "What afterlife belief did the Spiritualism movement espouse?", "ea": "Awareness persists beyond death", "tq": "आध्यात्मवाद आंदोलन ने परलोक के बारे में किस विश्वास का समर्थन किया?", "ta": "मृत्यु के बाद भी जागरूकता बनी रहती है"}, {"id": "4090", "eq": "When was the worldâ€™s first RSE conference held?", "ea": "16-Sep", "tq": "दुनिया का पहला RSE सम्मेलन कब आयोजित किया गया था?", "ta": "16-सितंबर"}, {"id": "5182", "eq": "What is an invertible element in a ring called?", "ea": "Unit", "tq": "वलय में प्रतिलोमनीय तत्व को क्या कहते हैं?", "ta": "यूनिट (इकाई)"}, {"id": "4730", "eq": "What is crucial for the success of any AI system?", "ea": "Appropriate algorithm selection", "tq": "किसी भी AI सिस्टम की सफलता के लिए क्या महत्वपूर्ण है?", "ta": "उचित एल्गोरिदम का चयन"}, {"id": "4357", "eq": "What is the purpose of path protection in telecommunications?", "ea": "To protect against inevitable failures on service providers' network.", "tq": "दूरसंचार में पथ सुरक्षा का उद्देश्य क्या है?", "ta": "सेवा प्रदाताओं के नेटवर्क में अपरिहार्य विफलताओं से सुरक्षा"}, {"id": "4962", "eq": "In which direction does Miller's algorithm calculate solutions?", "ea": "Backward", "tq": "मिलर का एल्गोरिदम समाधान किस दिशा में कैलकुलेट करता है?", "ta": "पिछड़ा"}, {"id": "4684", "eq": "What is a system of equations called if it has at least one solution?", "ea": "consistent", "tq": "समीकरणों के एक तंत्र को क्या कहा जाता है यदि उसका कम से कम एक हल होता है?", "ta": "सुसंगत"}, {"id": "4489", "eq": "How many related meanings does object model have in computing?", "ea": "Two", "tq": "कम्प्यूटिंग में ऑब्जेक्ट मॉडल के कितने संबंधित अर्थ हैं?", "ta": "दो"}, {"id": "4505", "eq": "What is another name for Western esotericism?", "ea": "Western mystery tradition", "tq": "पश्चिमी रहस्यवाद का एक और नाम क्या है?", "ta": "पश्चिमी रहस्य परंपरा"}, {"id": "5383", "eq": "Which project's banners are recommended for relevant pages?", "ea": "WikiProject Law", "tq": "किस प्रोजेक्ट के बैनर संबंधित पृष्ठों के लिए अनुशंसित हैं?", "ta": "विकिपरियोजना कानून"}, {"id": "4805", "eq": "What kind of inferences does non-monotonic logic represent?", "ea": "Defeasible inferences.", "tq": "नॉन-मोनोटोनिक तर्क किस प्रकार के अनुमानों को दर्शाता है?", "ta": "पराजेय अनुमान।"}, {"id": "4476", "eq": "Who served as president when COV\u0026R was formally constituted in 1991?", "ea": "Raymund Schwager", "tq": "1991 में जब COV\u0026R का औपचारिक रूप से गठन किया गया था, तब कौन राष्ट्रपति के रूप में सेवारत थे?", "ta": "रेमंड श्वागर"}, {"id": "5161", "eq": "Which programming language's SDK is offered by Vortex Studio?", "ea": "C++", "tq": "वॉर्टेक्स स्टूडियो किस प्रोग्रामिंग भाषा का SDK प्रदान करता है?", "ta": "सी++"}, {"id": "4415", "eq": "What process must the delaying party partly control?", "ea": "Decision-making", "tq": "देरी करने वाले पक्ष को किस प्रक्रिया को आंशिक रूप से नियंत्रित करना चाहिए?", "ta": "निर्णय लेना"}, {"id": "5026", "eq": "Which attribute signifies complete benevolence?", "ea": "Omnibenevolence", "tq": "कौन सा गुण पूर्ण दयालुता को दर्शाता है?", "ta": "सर्वकल्याणकारिता"}, {"id": "4756", "eq": "What do the eight nayikas represent regarding their hero?", "ea": "Eight states relative to her hero", "tq": "आठ नायिकाएँ अपने नायक के संबंध में क्या प्रतिनिधित्व करती हैं?", "ta": "अपने नायक के सापेक्ष आठ अवस्थाएँ"}, {"id": "4142", "eq": "What organizational label feature can bookmark managers provide?", "ea": "Tagging", "tq": "बुकमार्क प्रबंधक कौन-सी संगठनात्मक लेबल सुविधा दे सकते हैं?", "ta": "टैगिंग"}, {"id": "4421", "eq": "What grounds a table's existence in the standard example?", "ea": "Its atoms.", "tq": "मानक उदाहरण में एक टेबल के अस्तित्व का आधार क्या है?", "ta": "इसके परमाणु।"}, {"id": "4649", "eq": "In which work does “Ghallughara” first occur?", "ea": "Ratan Singh Bhangu's Panth Prakash", "tq": "“Ghallughara” सबसे पहले किस कृति में आया?", "ta": "Ratan Singh Bhangu का Panth Prakash"}, {"id": "4835", "eq": "Who led the workshop that developed WRAP?", "ea": "Mary Ellen Copeland", "tq": "WRAP को विकसित करने वाले कार्यशाला का नेतृत्व किसने किया?", "ta": "Mary Ellen Copeland"}, {"id": "5488", "eq": "What is the synonym for patience?", "ea": "forbearance", "tq": "धैर्य का पर्यायवाची क्या है?", "ta": "सहनशीलता"}, {"id": "5493", "eq": "From which website's community did CFAR originate?", "ea": "LessWrong.", "tq": "CFAR किस वेबसाइट के समुदाय से उत्पन्न हुआ?", "ta": "LessWrong"}, {"id": "4942", "eq": "What academic milestone did Garontissa achieve?", "ea": "Second woman admitted to a Greek university", "tq": "Gerontissa Gavrielia (गरोंटिसा गवरिएलिया) ने कौन-सी शैक्षिक उपलब्धि हासिल की?", "ta": "दूसरी महिला को ग्रीक विश्वविद्यालय में प्रवेश मिला"}, {"id": "5439", "eq": "What abbreviation is used for Extraterritorial Obligations?", "ea": "ETOs", "tq": "क्षेत्रातीत दायित्वों के लिए कौन-सा संक्षिप्त नाम उपयोग किया जाता है?", "ta": "ईटीओज़"}, {"id": "4886", "eq": "In which century was applied anthropology established in Europe?", "ea": "19th century", "tq": "यूरोप में लागू मानव विज्ञान की स्थापना किस शताब्दी में हुई थी?", "ta": "19वीं शताब्दी"}, {"id": "5418", "eq": "What type of computational strategy is filter and refine?", "ea": "A two-stage approach", "tq": "फ़िल्टरिंग और परिष्करण किस प्रकार की कम्प्यूटेशनल रणनीति है?", "ta": "दो चरणों वाला दृष्टिकोण।"}, {"id": "5360", "eq": "What three qualities does sophistication refer to?", "ea": "Refinement, good taste, and wisdom", "tq": "परिष्कार किन तीन गुणों को संदर्भित करता है?", "ta": "परिष्कार, अच्छा स्वाद, और ज्ञान"}, {"id": "4487", "eq": "What kind of knowledge resists easy codification?", "ea": "Tacit knowledge.", "tq": "किस प्रकार के ज्ञान को आसानी से संहिताबद्ध नहीं किया जा सकता?", "ta": "अव्यक्त ज्ञान।"}, {"id": "5442", "eq": "Who proposed the holomovement?", "ea": "David Bohm.", "tq": "होलोमूवमेंट किसने प्रस्तावित किया?", "ta": "डेविड बोम।"}, {"id": "4280", "eq": "How does clustering affect metastatic efficiency?", "ea": "It increases metastatic efficiency", "tq": "क्लस्टरिंग मेटास्टेटिक क्षमता को कैसे प्रभावित करती है?", "ta": "यह मेटास्टेसिस की दक्षता बढ़ाता है"}, {"id": "4856", "eq": "What is the largest branch of Buddhism?", "ea": "Mahayana", "tq": "बौद्ध धर्म की सबसे बड़ी शाखा कौन सी है?", "ta": "महायान"}, {"id": "4625", "eq": "Until when were NECA research results published?", "ea": "2005", "tq": "NECA के शोध परिणाम कब तक प्रकाशित किए गए थे?", "ta": "2005"}, {"id": "4839", "eq": "When did the International Christian Church split from the ICOC?", "ea": "The early 2000s.", "tq": "इंटरनेशनल क्रिश्चियन चर्च ICOC से कब अलग हुआ?", "ta": "शुरुआती 2000s."}, {"id": "4027", "eq": "After whom are Boseâ€“Mesner algebras named?", "ea": "R. C. Bose and Dale Marsh Mesner", "tq": "बोस-मेसनर बीजगणित किसके नाम पर रखा गया है?", "ta": "आर. सी. बोस और डेल मार्श मेसनर"}, {"id": "4067", "eq": "Who introduced the diamond principle?", "ea": "Ronald Jensen", "tq": "डायमंड सिद्धांत किसने प्रस्तुत किया?", "ta": "रोनाल्ड जेन्सन"}, {"id": "4893", "eq": "Under which heading does the Buddhism-related index place Abhayamudra?", "ea": "A", "tq": "बौद्ध धर्म से संबंधित सूची अभयमुद्रा को किस शीर्षक के अंतर्गत रखती है?", "ta": "A"}, {"id": "5363", "eq": "What was the Clark Collection originally called?", "ea": "Mechanical Wonderland", "tq": "क्लार्क कलेक्शन को मूल रूप से क्या कहा जाता था?", "ta": "Mechanical Wonderland (यांत्रिक वंडरलैंड)"}, {"id": "5331", "eq": "In what year was the CSDP certification program initially offered?", "ea": "2001", "tq": "CSDP प्रमाणन कार्यक्रम को शुरू में किस वर्ष में प्रदान किया गया था?", "ta": "2001"}, {"id": "4983", "eq": "What name denotes Chinese theology's universal principle?", "ea": "Tian", "tq": "चीनी धर्मशास्त्र के सार्वभौमिक सिद्धांत को किस नाम से जाना जाता है?", "ta": "तियान"}, {"id": "4271", "eq": "What interaction does ergonomics scientifically study?", "ea": "Humans interacting with other system elements.", "tq": "अर्गोनॉमिक्स वैज्ञानिक रूप से किस इंटरैक्शन का अध्ययन करता है?", "ta": "मनुष्य अन्य सिस्टम तत्वों के साथ इंटरैक्ट कर रहे हैं।"}, {"id": "4644", "eq": "Under which license is VE-Suite available?", "ea": "GNU LGPL", "tq": "VE-Suite किस लाइसेंस के तहत उपलब्ध है?", "ta": "GNU LGPL"}, {"id": "5350", "eq": "Since when has research on religion and intelligence continued?", "ea": "The 1920s", "tq": "धर्म और बुद्धिमत्ता पर शोध कब से जारी है?", "ta": "1920 का दशक"}, {"id": "5170", "eq": "When were Lang factors introduced?", "ea": "1947", "tq": "लैंग फैक्टर्स कब पेश किए गए थे?", "ta": "1947"}, {"id": "4523", "eq": "What does metaphysics examine?", "ea": "Reality's most fundamental structure", "tq": "मेटाफिजिक्स क्या परीक्षण करता है?", "ta": "वास्तविकता की सबसे मौलिक संरचना"}, {"id": "4310", "eq": "During which century was beauty increasingly sidelined in art?", "ea": "The twentieth century.", "tq": "कला में सौंदर्य को किस शताब्दी में तेजी से दरकिनार किया गया था?", "ta": "बीसवीं शताब्दी।"}, {"id": "4318", "eq": "What does Stillness Speaks use instead of continuous prose?", "ea": "Verses on specific topics.", "tq": "Stillness Speaks निरंतर गद्य के बजाय क्या उपयोग करता है?", "ta": "विशिष्ट विषयों पर श्लोक।"}, {"id": "4595", "eq": "What covenant do religious Jews observe through Judaism?", "ea": "The Mosaic covenant", "tq": "धार्मिक यहूदी यहूदी धर्म के माध्यम से किस वाचा का पालन करते हैं?", "ta": "मोज़ेक वाचा"}, {"id": "4316", "eq": "What does the first electronic-kit type build?", "ea": "A single device or system.", "tq": "पहला इलेक्ट्रॉनिक-किट प्रकार क्या बनाता है?", "ta": "एक एकल उपकरण या प्रणाली।"}, {"id": "4377", "eq": "What semantics framework was motivated by discourse?", "ea": "Dynamic semantics.", "tq": "विमर्श से प्रेरित अर्थविज्ञान का कौन-सा ढाँचा है?", "ta": "गतिशील अर्थ-विज्ञान।"}, {"id": "5147", "eq": "What entertainment application is highlighted in VR?", "ea": "video games", "tq": "वीआर में कौन सा मनोरंजन एप्लिकेशन हाइलाइट किया गया है?", "ta": "वीडियो गेम"}, {"id": "4290", "eq": "When was the term Black fatigue coined?", "ea": "2020.", "tq": "“Black fatigue” (ब्लैक फैटिग) शब्द कब गढ़ा गया?", "ta": "2020."}, {"id": "4939", "eq": "How many stages are in the typical SDLC?", "ea": "Six", "tq": "सामान्य SDLC में कितने चरण होते हैं?", "ta": "छह"}, {"id": "4024", "eq": "How many well preserved natural mummies of Maronite villagers exist?", "ea": "Eight", "tq": "मारोनाइट ग्रामीणों के कितने अच्छी तरह से संरक्षित प्राकृतिक ममियाँ मौजूद हैं?", "ta": "आठ"}, {"id": "4935", "eq": "What number is the print within Los caprichos?", "ea": "Number 43.", "tq": "“Los caprichos” श्रृंखला में यह प्रिंट किस क्रमांक पर है?", "ta": "संख्या 43."}, {"id": "5233", "eq": "Before which year were writings about Mormons mostly anti-Mormon?", "ea": "1903", "tq": "मॉर्मन के बारे में लेखन किस वर्ष से पहले अधिकांशतः मॉर्मन-विरोधी थे?", "ta": "1903"}, {"id": "4964", "eq": "How is a monomial in several indeterminates defined?", "ea": "x1^(d1)...xn^(dn) with nonnegative exponents", "tq": "कई अनिर्धारकों वाला एकपद कैसे परिभाषित किया जाता है?", "ta": "x1^(d1)...xn^(dn), जहाँ सभी घातांक गैर-ऋणात्मक होते हैं"}, {"id": "5351", "eq": "What period of US crime-rate change motivated the theory?", "ea": "1947 to 1974", "tq": "अमेरिकी अपराध दर में परिवर्तन की कौन सी अवधि ने इस सिद्धांत को प्रेरित किया?", "ta": "1947 से 1974 तक"}, {"id": "4923", "eq": "What is another term for a subsistence pattern?", "ea": "Subsistence strategy.", "tq": "जीविका प्रतिमान के लिए एक और शब्द क्या है?", "ta": "जीविका रणनीति"}, {"id": "4775", "eq": "At which meeting was the Jena Declaration published?", "ea": "The German Zoological Society's 112th Annual Meeting", "tq": "जेना घोषणा किस बैठक में प्रकाशित हुई थी?", "ta": "जर्मन जूलॉजिकल सोसाइटी की 112वीं वार्षिक बैठक"}, {"id": "5410", "eq": "Since when has double hermeneutic distinguished social sciences?", "ea": "The 1970s", "tq": "दोहरा हेर्मेन्यूटिक सामाजिक विज्ञानों को कब से अलग करता है?", "ta": "1970 का दशक"}, {"id": "5313", "eq": "What was the first game to use the Decima engine?", "ea": "Killzone: Shadow Fall", "tq": "Decima इंजन का उपयोग करने वाला पहला गेम कौन सा था?", "ta": "किलज़ोन: शैडो फॉल"}, {"id": "5347", "eq": "What Taoist concept represents the state preceding all existence?", "ea": "Wuji", "tq": "ताओवादी अवधारणा कौन सी है जो सभी अस्तित्व के पूर्ववर्ती अवस्था का प्रतिनिधित्व करती है?", "ta": "वूजी (Wuji)"}, {"id": "5133", "eq": "What is the mean length of Earth's synodic day?", "ea": "24 hours", "tq": "पृथ्वी के सिनोडिक दिवस की औसत अवधि कितनी है?", "ta": "24 घंटे"}, {"id": "4760", "eq": "How is the equivalence class of a commonly denoted?", "ea": "[a]", "tq": "एक सामान्य रूप से निरूपित समतुल्यता वर्ग को कैसे दर्शाया जाता है?", "ta": "[a]"}, {"id": "5289", "eq": "What is the alternative name for the Holy Spirit?", "ea": "Holy Ghost", "tq": "पवित्र आत्मा का वैकल्पिक नाम क्या है?", "ta": "Holy Ghost"}, {"id": "4234", "eq": "What is Seidor's headquarters location?", "ea": "Barcelona, Spain", "tq": "सेइडर का मुख्यालय कहाँ स्थित है?", "ta": "बार्सिलोना, स्पेन"}, {"id": "4513", "eq": "Where was Jacques Rousseau born?", "ea": "Cape Town.", "tq": "जैक्स रूसो कहाँ पैदा हुए थे?", "ta": "केप टाउन।"}, {"id": "5047", "eq": "Which language was historically used as a liturgical language?", "ea": "Akkadian", "tq": "ऐतिहासिक रूप से किस भाषा का उपयोग पूजा-पाठ की भाषा के रूप में किया जाता था?", "ta": "अक्कादी"}, {"id": "4051", "eq": "What does a MOS value of 1 indicate?", "ea": "Unacceptable voice quality", "tq": "MOS मान 1 क्या दर्शाता है?", "ta": "अस्वीकार्य आवाज़ की गुणवत्ता"}, {"id": "5245", "eq": "When was the imbalance conjecture formally stated?", "ea": "2014", "tq": "असंतुलन अनुमान को औपचारिक रूप से कब बताया गया था?", "ta": "2014"}, {"id": "4469", "eq": "When was the term casus irreducibilis coined?", "ea": "16th century", "tq": "कैसस इरेड्यूसिबिलिस शब्द की उत्पत्ति कब हुई थी?", "ta": "16वीं शताब्दी"}, {"id": "4515", "eq": "When was Pale Blue Dot photographed?", "ea": "February 14, 1990", "tq": "पेल ब्लू डॉट का फोटो कब लिया गया था?", "ta": "14 फरवरी, 1990"}, {"id": "5160", "eq": "When was the major revision of ISO/IEC 11801 released?", "ea": "17-Nov", "tq": "आईएसओ/आईईसी 11801 का प्रमुख संशोधन कब जारी किया गया था?", "ta": "17-नव॰"}, {"id": "4237", "eq": "What binary value indicates a cell with an object in these puzzles?", "ea": "1", "tq": "इन पहेलियों में वस्तु वाले सेल को कौन सा बाइनरी मान दर्शाता है?", "ta": "1"}, {"id": "4503", "eq": "Where is impairment detection technology especially relevant?", "ea": "Safety-critical settings", "tq": "क्षमता में कमी का पता लगाने वाली तकनीक किन जगहों पर विशेष रूप से प्रासंगिक है?", "ta": "सुरक्षा-महत्वपूर्ण परिवेश"}, {"id": "5011", "eq": "How many years of scholarship does That's the Joint! include?", "ea": "Approximately 25 years", "tq": "'That's the Joint!' में कितने वर्षों का अकादमिक शोध शामिल है?", "ta": "लगभग 25 वर्ष"}, {"id": "4510", "eq": "When did the concept of functional information originate?", "ea": "2003", "tq": "कार्यात्मक जानकारी की अवधारणा कब उत्पन्न हुई?", "ta": "2003"}, {"id": "5025", "eq": "Who critically revised the earliest extant compilation containing them?", "ea": "Yunqi Zhuhong", "tq": "किसने उन्हें शामिल करने वाले सबसे पुराने जीवित संकलन को आलोचनात्मक रूप से संशोधित किया?", "ta": "युन्की झुहोंग"}, {"id": "4591", "eq": "When was the Oswald Veblen Prize first issued?", "ea": "1964", "tq": "Oswald Veblen पुरस्कार पहली बार कब प्रदान किया गया?", "ta": "1964"}, {"id": "4810", "eq": "What protectability quality requires an EU design to be new?", "ea": "Novelty", "tq": "यूरोपीय संघ के डिज़ाइन के लिए नवीनता की आवश्यकता किस सुरक्षा गुणवत्ता को पूरा करती है?", "ta": "नवीनता"}, {"id": "4409", "eq": "Which pandemic led churches to run services online?", "ea": "COVID-19", "tq": "किस महामारी के कारण चर्चों को ऑनलाइन सेवाएं चलानी पड़ीं?", "ta": "कोविड-19"}, {"id": "4758", "eq": "Where was CALET installed?", "ea": "The ISS Japanese Kibo module", "tq": "CALET कहाँ स्थापित किया गया था?", "ta": "आईएसएस जापानी किबो मॉड्यूल"}, {"id": "4045", "eq": "What field grew from results motivated by Silver's dichotomy?", "ea": "Invariant descriptive set theory", "tq": "सिल्वर के द्विभाजन से प्रेरित परिणामों के कारण कौन-सा क्षेत्र विकसित हुआ?", "ta": "अपरिवर्ती वर्णनात्मक सेट सिद्धांत"}, {"id": "5036", "eq": "Who was an early commentator on posthegemony?", "ea": "George Yúdice.", "tq": "पोस्ट-हेगेमोनी पर एक प्रारंभिक टिप्पणीकार कौन था?", "ta": "जॉर्ज यूडिस।"}, {"id": "4002", "eq": "Which meteorology term follows biometeorology alphabetically?", "ea": "Blizzard.", "tq": "कौन-सा मौसम-विज्ञान शब्द वर्णक्रम में Biometeorology के बाद आता है?", "ta": "Blizzard (बर्फ़ीला तूफ़ान)।"}, {"id": "4740", "eq": "Over which ring is xÂ² âˆ’ 2 irreducible?", "ea": "Integers", "tq": "x² - 2 किस अंकगणितीय वलय पर अविभाज्य है?", "ta": "पूर्णांक"}, {"id": "4814", "eq": "What logical system's semantics introduced coherent spaces?", "ea": "Linear logic", "tq": "किस तार्किक प्रणाली के सेमेंटिक्स ने सुसंगत स्थानों को पेश किया?", "ta": "रैखिक तर्क"}, {"id": "4691", "eq": "Which literature does Call It English examine?", "ea": "Jewish American literature.", "tq": "कॉल इट इंग्लिश किस साहित्य का अध्ययन करती है?", "ta": "यहूदी अमेरिकी साहित्य।"}, {"id": "5397", "eq": "What does the constant term in a polynomial represent?", "ea": "Coefficient of x^0", "tq": "बहुपद में स्थिरांक पद क्या दर्शाता है?", "ta": "x^0 का गुणांक"}, {"id": "4587", "eq": "Whom do contact centers typically serve?", "ea": "External customers.", "tq": "संपर्क केंद्र आमतौर पर किसकी सेवा करते हैं?", "ta": "बाहरी ग्राहक।"}, {"id": "5059", "eq": "What Scouting framework includes religion as an element?", "ea": "The Scout method.", "tq": "स्काउटिंग का कौन सा ढांचा धर्म को एक तत्व के रूप में शामिल करता है?", "ta": "स्काउट विधि।"}]}</script>
+<script>
+(function () {
+  'use strict';
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var items = D.items, n = items.length, KEY = 'human_eval:' + D.task + ':' + D.language;
+  var state = { who: '', labels: {}, notes: {}, at: 0 };
+  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.labels) state = s; } catch (e) {}
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function tgt(text) { var e = el('div', 'tgt', text); e.lang = D.lang; e.dir = D.dir; return e; }
+  function cell(label, main, english, cls) {
+    var c = el('div', 'cell' + (cls ? ' ' + cls : ''));
+    c.appendChild(el('div', 'lab', label));
+    c.appendChild(main);
+    if (english != null) c.appendChild(el('div', 'en', english));
+    return c;
+  }
+  function done() { return Object.keys(state.labels).length; }
+
+  var grid = $('grid'), dots = [];
+  items.forEach(function (it, i) {
+    var b = el('button'); b.title = 'Item ' + (i + 1); b.setAttribute('aria-label', 'Item ' + (i + 1));
+    b.addEventListener('click', function () { go(i); });
+    grid.appendChild(b); dots.push(b);
+  });
+
+  function render() {
+    var i = state.at, it = items[i], box = $('item');
+    box.textContent = '';
+    if (D.task === 'translation') {
+      var p1 = el('div', 'pair'), p2 = el('div', 'pair');
+      p1.appendChild(cell('Question · English', el('div', 'tgt', it.eq)));
+      p1.appendChild(cell('Question · ' + D.name, tgt(it.tq)));
+      p2.appendChild(cell('Answer · English', el('div', 'tgt', it.ea)));
+      p2.appendChild(cell('Answer · ' + D.name, tgt(it.ta)));
+      box.appendChild(p1); box.appendChild(p2);
+    } else {
+      var p = el('div', 'pair');
+      p.appendChild(cell('Question', tgt(it.tq), 'English: ' + it.eq));
+      p.appendChild(cell('Reference answer', tgt(it.ta), 'English: ' + it.ea));
+      box.appendChild(p);
+      box.appendChild(cell("Model's answer — is it correct?", tgt(it.m), null, 'model'));
+    }
+    var lab = state.labels[i];
+    $('b1').classList.toggle('on', lab === 1); $('b0').classList.toggle('on', lab === 0);
+    $('b1').setAttribute('aria-pressed', lab === 1); $('b0').setAttribute('aria-pressed', lab === 0);
+    $('note').value = state.notes[i] || '';
+    $('count').textContent = 'Item ' + (i + 1) + ' of ' + n + ' · ' + done() + ' labelled';
+    $('fill').style.width = (100 * done() / n) + '%';
+    dots.forEach(function (b, j) {
+      var l = state.labels[j];
+      b.className = (l === 1 ? 'd1' : l === 0 ? 'd0' : '') + (j === i ? ' cur' : '');
+    });
+    $('prev').disabled = i === 0; $('next').disabled = i === n - 1;
+    var left = n - done();
+    $('status').textContent = left ? left + ' items are not labelled yet. You can download your progress at any time.'
+                                   : 'All items are labelled. Please download the result file and send it back. Thank you!';
+    $('status').className = left ? '' : 'done';
+  }
+  function go(i) { state.at = Math.max(0, Math.min(n - 1, i)); persist(); render(); window.scrollTo(0, 0); }
+  function label(v) {
+    state.labels[state.at] = v; persist();
+    if (state.at < n - 1) go(state.at + 1); else render();
+  }
+  function csvCell(v) { v = String(v == null ? '' : v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function toCsv() {
+    var rows = [['task', 'language', 'annotator', 'row', 'pair_id', 'label', 'note']];
+    items.forEach(function (it, i) {
+      var l = state.labels[i];
+      rows.push([D.task, D.language, state.who, i + 1, it.id, l === undefined ? '' : l, state.notes[i] || '']);
+    });
+    return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+  function download() {
+    var text = toCsv();
+    var name = D.task + '_' + D.language + '_' + (state.who.replace(/[^A-Za-z0-9_-]+/g, '_') || 'annotator') + '.csv';
+    $('dump').value = text; $('fallback').hidden = false;
+    try {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
+      a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) {}
+  }
+
+  $('help-body').innerHTML = $('instructions').innerHTML;
+  $('who').value = state.who || '';
+  if (done()) $('begin').textContent = 'Continue';
+  $('begin').addEventListener('click', function () {
+    var w = $('who').value.trim();
+    if (!w) { $('who').focus(); $('who').placeholder = 'Please enter a name or code'; return; }
+    state.who = w; persist();
+    $('start').hidden = true; $('work').hidden = false; render();
+  });
+  $('b1').addEventListener('click', function () { label(1); });
+  $('b0').addEventListener('click', function () { label(0); });
+  $('prev').addEventListener('click', function () { go(state.at - 1); });
+  $('next').addEventListener('click', function () { go(state.at + 1); });
+  $('note').addEventListener('input', function () {
+    var v = $('note').value; if (v) state.notes[state.at] = v; else delete state.notes[state.at]; persist();
+  });
+  $('save').addEventListener('click', download);
+  document.addEventListener('keydown', function (e) {
+    if ($('work').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target.tagName; if (t === 'TEXTAREA' || t === 'INPUT') return;
+    if (e.key === '1') label(1); else if (e.key === '0') label(0);
+    else if (e.key === 'ArrowLeft') go(state.at - 1); else if (e.key === 'ArrowRight') go(state.at + 1);
+  });
+})();
+</script>
+</body>
+</html>

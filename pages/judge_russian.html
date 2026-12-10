@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer check · Russian</title>
+<style>
+:root { --bg:#f5f5f2; --card:#ffffff; --ink:#1c1c1a; --mute:#6b6b66; --line:#deded8;
+        --accent:#2f5d8a; --yes:#2e7d4f; --no:#b3413a; --hi:#fff6d8; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#18181a; --card:#232326; --ink:#ececea; --mute:#a0a09a; --line:#3a3a3f;
+          --accent:#8ab4e0; --yes:#5fbf85; --no:#e8766e; --hi:#3a3520; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+       font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font-size: 1.25rem; margin: 0 0 2px; }
+.sub { color: var(--mute); font-size: .9rem; margin-bottom: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 4px; }
+.bar div { height: 100%; background: var(--accent); width: 0; }
+.top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.count { font-variant-numeric: tabular-nums; color: var(--mute); }
+.pair { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+.cell { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.lab { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-bottom: 4px; }
+.tgt { font-size: 1.2rem; line-height: 1.7; }
+.en { color: var(--mute); font-size: .92rem; margin-top: 6px; }
+.model { background: var(--hi); border-color: var(--accent); margin-bottom: 14px; }
+.btns { display:flex; gap: 12px; flex-wrap: wrap; }
+button { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--card);
+         color: var(--ink); padding: 9px 16px; cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.choice { flex: 1 1 200px; padding: 16px; font-size: 1.1rem; font-weight: 600; border-width: 2px; }
+.choice.yes { border-color: var(--yes); color: var(--yes); }
+.choice.no { border-color: var(--no); color: var(--no); }
+.choice.yes.on { background: var(--yes); color: #fff; }
+.choice.no.on { background: var(--no); color: #fff; }
+kbd { font: .8rem ui-monospace, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; margin-left: 6px; opacity: .8; }
+textarea, input[type=text] { font: inherit; width: 100%; border: 1px solid var(--line); border-radius: 8px;
+         padding: 8px 10px; background: var(--card); color: var(--ink); }
+textarea { min-height: 44px; margin-top: 12px; resize: vertical; }
+.nav { display:flex; justify-content:space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.grid { display:grid; grid-template-columns: repeat(25, 1fr); gap: 3px; margin-top: 10px; }
+.grid button { padding: 0; height: 18px; border-radius: 3px; font-size: 0; }
+.grid .d1 { background: var(--yes); border-color: var(--yes); }
+.grid .d0 { background: var(--no); border-color: var(--no); }
+.grid .cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.warn { color: var(--no); }
+details summary { cursor: pointer; color: var(--accent); }
+ul { padding-left: 1.2em; } li { margin-bottom: 6px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Answer check · Russian</h1>
+  <div class="sub">100 items · about 30–45 minutes · your progress is saved in this browser</div>
+
+  <section id="start" class="card">
+    <div id="instructions"><p>Each item shows a question, its reference answer, and an answer written by an AI model, all in
+Russian. The English original of the question and reference answer is shown for orientation.
+Decide whether the <b>model's answer</b> is factually correct.</p>
+<ul>
+<li><b>Correct (1):</b> the model's answer gives the same fact as the reference answer, or another
+answer to the question that is clearly true and equally specific. Different wording, a full sentence
+in place of a single word, and extra correct detail are all fine. A less detailed answer is correct
+if it still answers the question truthfully.</li>
+<li><b>Incorrect (0):</b> the model's answer states a different or wrong fact, contradicts the
+reference answer, does not answer the question, or is too vague for a question that has one exact
+answer (a name, a year, a number).</li>
+</ul>
+<p>Judge only whether the fact is right, not the style or grammar of the answer.
+The note field is optional; use it when you were unsure.</p>
+<p>Please do not use AI assistants.</p></div>
+    <p><b>How it works:</b> click a button or press <kbd>1</kbd> (correct) or <kbd>0</kbd> (incorrect);
+    the next item appears. Use <kbd>←</kbd> <kbd>→</kbd> or the coloured squares to go back and change a label.
+    When all items are labelled, download the result file and send it back.</p>
+    <label for="who"><b>Your name or annotator code</b></label>
+    <input type="text" id="who" autocomplete="off">
+    <div class="nav"><span></span><button class="primary" id="begin">Start</button></div>
+  </section>
+
+  <section id="work" hidden>
+    <div class="card">
+      <div class="top"><span class="count" id="count"></span>
+        <details id="help"><summary>Instructions</summary><div id="help-body"></div></details></div>
+      <div class="bar"><div id="fill"></div></div>
+      <div class="grid" id="grid" aria-label="All items"></div>
+    </div>
+    <div class="card">
+      <div id="item"></div>
+      <div class="btns">
+        <button class="choice no" id="b0">Incorrect <kbd>0</kbd></button>
+        <button class="choice yes" id="b1">Correct <kbd>1</kbd></button>
+      </div>
+      <textarea id="note" placeholder="Note (optional)" aria-label="Note"></textarea>
+      <div class="nav">
+        <button id="prev">← Back</button>
+        <button id="next">Next →</button>
+      </div>
+    </div>
+    <div class="card">
+      <div id="status"></div>
+      <div class="nav"><span></span><button class="primary" id="save">Download result file</button></div>
+      <div id="fallback" hidden>
+        <p>If no file was downloaded, copy all of the text below and send it back:</p>
+        <textarea id="dump" readonly style="min-height:160px"></textarea>
+      </div>
+    </div>
+  </section>
+</main>
+<script id="data" type="application/json">{"task": "judge", "language": "russian", "name": "Russian", "lang": "ru", "dir": "ltr", "items": [{"id": "4611", "eq": "What equation represents the total number of fowls purchased?", "ea": "x + y + z = 100", "tq": "Какое уравнение задает общее число купленных птиц?", "ta": "x + y + z = 100", "m": "Общее количество птиц равно 100 минус количество проданных."}, {"id": "5424", "eq": "Who introduced the term voluntarism?", "ea": "Ferdinand TÃ¶nnies", "tq": "Кто ввёл термин волюнтаризм?", "ta": "Фердинанд Тённис", "m": "Термин «волюнтаризм» ввёл философ Фридрих Ницше."}, {"id": "5274", "eq": "What cooperative mode do multiple NFPs operate in?", "ea": "Swarm of NFPs", "tq": "В каком режиме совместной работы действуют несколько платформ NFP?", "ta": "Рой НКО", "m": "Несколько NFP работают в режиме роя, координируя действия."}, {"id": "5210", "eq": "Which belief system rejects redemptive violence?", "ea": "Pacifism", "tq": "Какая система убеждений отвергает искупительное насилие?", "ta": "Пацифизм", "m": "Пацифизм отвергает редемптивное насилие."}, {"id": "4857", "eq": "What unique vocabulary did Gisela Colon develop?", "ea": "Organic Minimalism", "tq": "Какое уникальное направление разработала Gisela Colon?", "ta": "Organic Minimalism", "m": "Гизела Колон разработала направление органического минимализма."}, {"id": "4817", "eq": "Which group of practitioners formalized the Agile principles?", "ea": "The Agile Alliance", "tq": "Какая группа специалистов формализовала принципы Agile?", "ta": "Agile Alliance", "m": "Группа разработчиков формализовала принципы Agile."}, {"id": "4084", "eq": "Who proved the incompleteness theorems?", "ea": "Kurt Gödel", "tq": "Кто доказал теоремы о неполноте?", "ta": "Курт Гёдель", "m": "Курт Гёдель и Альфред Тарский доказали теоремы о неполноте."}, {"id": "5275", "eq": "What style of language does Meitei philosophy use?", "ea": "Simple language", "tq": "Какой стиль языка использует мейтейская философия?", "ta": "Простой язык", "m": "Меитейская философия использует простой и прямой стиль языка."}, {"id": "5290", "eq": "Who championed the Logic of the Pure Idea?", "ea": "Hegel", "tq": "Кто отстаивал Логику Чистой Идеи?", "ta": "Гегель", "m": "Фреге выступал за чистую идею логики."}, {"id": "4769", "eq": "What afterlife belief did the Spiritualism movement espouse?", "ea": "Awareness persists beyond death", "tq": "Какое верование в загробную жизнь поддерживало движение спиритизма?", "ta": "Сознание сохраняется после смерти", "m": "Спиритизм верил в общение с духами умерших."}, {"id": "4090", "eq": "When was the worldâ€™s first RSE conference held?", "ea": "16-Sep", "tq": "Когда была проведена первая в мире конференция по RSE?", "ta": "16-сен", "m": "Первая конференция по RSE прошла в 2015 году."}, {"id": "5182", "eq": "What is an invertible element in a ring called?", "ea": "Unit", "tq": "Как называется обратимый элемент в кольце?", "ta": "Единица", "m": "Обратимый элемент в кольце называется единицей."}, {"id": "4730", "eq": "What is crucial for the success of any AI system?", "ea": "Appropriate algorithm selection", "tq": "Что является решающим для успеха любой системы ИИ?", "ta": "Выбор подходящего алгоритма", "m": "Качество данных и точность алгоритмов."}, {"id": "4357", "eq": "What is the purpose of path protection in telecommunications?", "ea": "To protect against inevitable failures on service providers' network.", "tq": "Какова цель защиты трасс в телекоммуникациях?", "ta": "Защита от неизбежных сбоев в сети поставщиков услуг.", "m": "Обеспечить непрерывность связи при сбоях маршрута."}, {"id": "4962", "eq": "In which direction does Miller's algorithm calculate solutions?", "ea": "Backward", "tq": "В каком направлении алгоритм Миллера вычисляет решения?", "ta": "Назад", "m": "Алгоритм Миллера рекурсивно вычисляет решения."}, {"id": "4684", "eq": "What is a system of equations called if it has at least one solution?", "ea": "consistent", "tq": "Как называется система уравнений, если она имеет хотя бы одно решение?", "ta": "совместная", "m": "Совместная система уравнений."}, {"id": "4489", "eq": "How many related meanings does object model have in computing?", "ea": "Two", "tq": "Сколько связанных значений имеет объектная модель в информатике?", "ta": "Два", "m": "Объектная модель имеет три связанных значения."}, {"id": "4505", "eq": "What is another name for Western esotericism?", "ea": "Western mystery tradition", "tq": "Какое ещё название имеет западная эзотерика?", "ta": "Западная мистериальная традиция", "m": "Европейская эзотерическая традиция или западный оккультизм."}, {"id": "5383", "eq": "Which project's banners are recommended for relevant pages?", "ea": "WikiProject Law", "tq": "Баннеры какого проекта рекомендуется размещать на соответствующих страницах?", "ta": "WikiProject Law", "m": "Рекомендуется размещать баннеры проекта «Законодательные статьи»."}, {"id": "4805", "eq": "What kind of inferences does non-monotonic logic represent?", "ea": "Defeasible inferences.", "tq": "Какого рода выводы представляет немонотонная логика?", "ta": "Отменяемые умозаключения.", "m": "Немонотонная логика даёт обратимые выводы."}, {"id": "4476", "eq": "Who served as president when COV\u0026R was formally constituted in 1991?", "ea": "Raymund Schwager", "tq": "Кто был президентом, когда COV\u0026R был официально учрежден в 1991 году?", "ta": "Раймунд Швагер", "m": "Президентом США в 1991 году был Джордж Х. В. Буш."}, {"id": "5161", "eq": "Which programming language's SDK is offered by Vortex Studio?", "ea": "C++", "tq": "Какой SDK для языка программирования предлагает Vortex Studio?", "ta": "C++", "m": "Vortex Studio предлагает SDK на C++."}, {"id": "4415", "eq": "What process must the delaying party partly control?", "ea": "Decision-making", "tq": "Какой процесс должна частично контролировать сторона, задерживающая выполнение?", "ta": "Принятие решений", "m": "Сторона, задерживающая, должна частично контролировать процесс."}, {"id": "5026", "eq": "Which attribute signifies complete benevolence?", "ea": "Omnibenevolence", "tq": "Какой атрибут означает полную доброжелательность?", "ta": "Всеблагость", "m": "Совершенная доброта."}, {"id": "4756", "eq": "What do the eight nayikas represent regarding their hero?", "ea": "Eight states relative to her hero", "tq": "Что представляют восемь найик относительно их героя?", "ta": "Восемь состояний по отношению к её герою", "m": "Ашта Найика представляют восемь качеств героев."}, {"id": "4142", "eq": "What organizational label feature can bookmark managers provide?", "ea": "Tagging", "tq": "Какую функцию организационной метки могут предоставить менеджеры закладок?", "ta": "Маркировка", "m": "Организация закладок по категориям, тегам и папкам."}, {"id": "4421", "eq": "What grounds a table's existence in the standard example?", "ea": "Its atoms.", "tq": "Чем в стандартном примере обосновывается существование стола?", "ta": "Его атомами.", "m": "Существование стола обосновывается существованием его частей."}, {"id": "4649", "eq": "In which work does “Ghallughara” first occur?", "ea": "Ratan Singh Bhangu's Panth Prakash", "tq": "В каком произведении впервые встречается «Гхаллагхара»?", "ta": "«Пантх Пракаш» Ратана Сингха Бханггу", "m": "Термин «Гхаллагхара» впервые появился в «Джанг-и-Нама»."}, {"id": "4835", "eq": "Who led the workshop that developed WRAP?", "ea": "Mary Ellen Copeland", "tq": "Кто руководил семинаром, на котором была разработана WRAP?", "ta": "Мэри Эллен Копеланд", "m": "Джоанна М. Келли разработала WRAP на семинаре."}, {"id": "5488", "eq": "What is the synonym for patience?", "ea": "forbearance", "tq": "Какой синоним для терпения?", "ta": "терпимость", "m": "Синоним терпения — выдержка."}, {"id": "5493", "eq": "From which website's community did CFAR originate?", "ea": "LessWrong.", "tq": "Из сообщества какого сайта возникла CFAR?", "ta": "LessWrong.", "m": "CFAR возник из сообщества LessWrong."}, {"id": "4942", "eq": "What academic milestone did Garontissa achieve?", "ea": "Second woman admitted to a Greek university", "tq": "Какого академического успеха достигла Гаронтисса?", "ta": "Вторая женщина принята в греческий университет", "m": "Геронтия достигла высокого академического успеха."}, {"id": "5439", "eq": "What abbreviation is used for Extraterritorial Obligations?", "ea": "ETOs", "tq": "Какое сокращение используется для Extraterritorial Obligations?", "ta": "ETOs.", "m": "Экстерриториальные обязанности."}, {"id": "4886", "eq": "In which century was applied anthropology established in Europe?", "ea": "19th century", "tq": "В каком веке в Европе была основана прикладная антропология?", "ta": "19-й век", "m": "В 19 веке в Европе возникла прикладная антропология."}, {"id": "5418", "eq": "What type of computational strategy is filter and refine?", "ea": "A two-stage approach", "tq": "Какой тип вычислительной стратегии является фильтрация и уточнение?", "ta": "Двухэтапный подход", "m": "Фильтрация и уточнение — это стратегия поиска."}, {"id": "5360", "eq": "What three qualities does sophistication refer to?", "ea": "Refinement, good taste, and wisdom", "tq": "Какие три качества обозначает утончённость?", "ta": "Изящество, хороший вкус и мудрость", "m": "Сложность, изысканность и изысканность."}, {"id": "4487", "eq": "What kind of knowledge resists easy codification?", "ea": "Tacit knowledge.", "tq": "Какой вид знаний трудно поддается кодификации?", "ta": "Неявные знания.", "m": "Интуитивные знания трудно кодифицируются."}, {"id": "5442", "eq": "Who proposed the holomovement?", "ea": "David Bohm.", "tq": "Кто предложил голодвижение?", "ta": "Дэвид Бом.", "m": "Дэвид Бом предложил концепцию голомовения."}, {"id": "4280", "eq": "How does clustering affect metastatic efficiency?", "ea": "It increases metastatic efficiency", "tq": "Как кластеризация влияет на эффективность метастазирования?", "ta": "Повышает эффективность метастазирования", "m": "Кластеризация улучшает эффективность метастазирования."}, {"id": "4856", "eq": "What is the largest branch of Buddhism?", "ea": "Mahayana", "tq": "Какое направление буддизма является крупнейшим?", "ta": "Махаяна", "m": "Махаяна — крупнейший направление буддизма."}, {"id": "4625", "eq": "Until when were NECA research results published?", "ea": "2005", "tq": "До какого момента публиковались результаты исследований NECA?", "ta": "2005", "m": "Исследования NECA публиковались до 2010 года."}, {"id": "4839", "eq": "When did the International Christian Church split from the ICOC?", "ea": "The early 2000s.", "tq": "Когда Международная христианская церковь отделилась от ICOC?", "ta": "Начало 2000-х.", "m": "ICOC оторвалась от ICOC в 1978 году."}, {"id": "4027", "eq": "After whom are Boseâ€“Mesner algebras named?", "ea": "R. C. Bose and Dale Marsh Mesner", "tq": "В честь кого названы алгебры Бозе–Меснера?", "ta": "Р. К. Bose и Dale Marsh Mesner", "m": "Бозе–Меснер алгебры названы в честь Бозе и Меснера."}, {"id": "4067", "eq": "Who introduced the diamond principle?", "ea": "Ronald Jensen", "tq": "Кто ввёл принцип ромба?", "ta": "Рональд Дженсен", "m": "Принцип ромба ввел Роберт Грин."}, {"id": "4893", "eq": "Under which heading does the Buddhism-related index place Abhayamudra?", "ea": "A", "tq": "Под каким заголовком индекс, связанный с буддизмом, помещает Абхаямудру?", "ta": "A", "m": "Абхаямудра помещён под заголовок «Будда»."}, {"id": "5363", "eq": "What was the Clark Collection originally called?", "ea": "Mechanical Wonderland", "tq": "Как изначально называлась коллекция Кларк?", "ta": "Механическое Чудесное Царство", "m": "Изначально коллекция Кларка называлась \"Механические движения\"."}, {"id": "5331", "eq": "In what year was the CSDP certification program initially offered?", "ea": "2001", "tq": "В каком году была первоначально предложена программа сертификации CSDP?", "ta": "2001", "m": "Программа сертификации CSDP была впервые предложена в 2001 году."}, {"id": "4983", "eq": "What name denotes Chinese theology's universal principle?", "ea": "Tian", "tq": "Какое название обозначает универсальный принцип китайской теологии?", "ta": "Тянь", "m": "Теоцентрический принцип."}, {"id": "4271", "eq": "What interaction does ergonomics scientifically study?", "ea": "Humans interacting with other system elements.", "tq": "Какое взаимодействие научно изучает эргономика?", "ta": "Люди, взаимодействующие с другими элементами системы.", "m": "Эргономика изучает взаимодействие между людьми и системами."}, {"id": "4644", "eq": "Under which license is VE-Suite available?", "ea": "GNU LGPL", "tq": "Под какой лицензией доступен VE-Suite?", "ta": "GNU LGPL", "m": "VE-Suite доступен по лицензии с открытым исходным кодом."}, {"id": "5350", "eq": "Since when has research on religion and intelligence continued?", "ea": "The 1920s", "tq": "С какого времени продолжается исследование религии и интеллекта?", "ta": "1920-е годы", "m": "Исследование религиозности и интеллекта началось в 1960-х годах."}, {"id": "5170", "eq": "When were Lang factors introduced?", "ea": "1947", "tq": "Когда были введены коэффициенты Ланга?", "ta": "1947", "m": "Факторы Ланга были введены в 1940-х годах."}, {"id": "4523", "eq": "What does metaphysics examine?", "ea": "Reality's most fundamental structure", "tq": "Что изучает метафизика?", "ta": "Самая фундаментальная структура реальности", "m": "Метафизика изучает существование, реальность и природу бытия."}, {"id": "4310", "eq": "During which century was beauty increasingly sidelined in art?", "ea": "The twentieth century.", "tq": "В каком веке красота все больше отодвигалась на второй план в искусстве?", "ta": "Двадцатый век.", "m": "В двадцатом веке красота стала менее важной в искусстве."}, {"id": "4318", "eq": "What does Stillness Speaks use instead of continuous prose?", "ea": "Verses on specific topics.", "tq": "Что использует «Stillness Speaks» вместо непрерывного текста?", "ta": "Стихи на конкретные темы.", "m": "Короткие, поэтические фразы и отрывки вместо длинных текстов."}, {"id": "4595", "eq": "What covenant do religious Jews observe through Judaism?", "ea": "The Mosaic covenant", "tq": "Какой завет соблюдают религиозные евреи через иудаизм?", "ta": "Завет Моисея", "m": "Евреи соблюдают завет с Богом, заключённый с Авраамом и Моисеем."}, {"id": "4316", "eq": "What does the first electronic-kit type build?", "ea": "A single device or system.", "tq": "Что строит первый тип электронного набора?", "ta": "Одно устройство или система.", "m": "Первый тип электронного набора строит схему."}, {"id": "4377", "eq": "What semantics framework was motivated by discourse?", "ea": "Dynamic semantics.", "tq": "Какой семантический фреймворк был мотивирован дискурсом?", "ta": "Динамическая семантика.", "m": "Теория дискурса мотивирована семантическими рамками."}, {"id": "5147", "eq": "What entertainment application is highlighted in VR?", "ea": "video games", "tq": "Какое развлекательное приложение выделено в VR?", "ta": "видеоигры", "m": "Игры выделены в VR."}, {"id": "4290", "eq": "When was the term Black fatigue coined?", "ea": "2020.", "tq": "Когда был введён термин «Чёрная усталость»?", "ta": "2020.", "m": "Термин «Чёрная усталость» был введён в 2018 году."}, {"id": "4939", "eq": "How many stages are in the typical SDLC?", "ea": "Six", "tq": "Сколько этапов в типичном ЖЦРП?", "ta": "Шесть", "m": "Типичный жизненный цикл систем имеет пять этапов."}, {"id": "4024", "eq": "How many well preserved natural mummies of Maronite villagers exist?", "ea": "Eight", "tq": "Сколько хорошо сохранившихся естественных мумий жителей маронитских деревень существует?", "ta": "Восемь", "m": "Существует около 100 хорошо сохранившихся естественных мумий."}, {"id": "4935", "eq": "What number is the print within Los caprichos?", "ea": "Number 43.", "tq": "Какой номер у гравюры в серии «Капричос»?", "ta": "Номер 43.", "m": "Это 43-я гравюра в серии «Капричос»."}, {"id": "5233", "eq": "Before which year were writings about Mormons mostly anti-Mormon?", "ea": "1903", "tq": "До какого года произведения о мормонах были в основном антимормонскими?", "ta": "1903", "m": "До 1970-х годов."}, {"id": "4964", "eq": "How is a monomial in several indeterminates defined?", "ea": "x1^(d1)...xn^(dn) with nonnegative exponents", "tq": "Как определяется моном в нескольких неопределенных переменных?", "ta": "x1^(d1)...xn^(dn) с неотрицательными показателями степени", "m": "Моном — это произведение степеней различных переменных."}, {"id": "5351", "eq": "What period of US crime-rate change motivated the theory?", "ea": "1947 to 1974", "tq": "Какой период изменения уровня преступности в США послужил мотивом для теории?", "ta": "1947–1974", "m": "Снижение преступности в США в 1990-е годы."}, {"id": "4923", "eq": "What is another term for a subsistence pattern?", "ea": "Subsistence strategy.", "tq": "Какой еще термин используется для обозначения образа жизни, основанного на натуральном хозяйстве?", "ta": "Стратегия жизнеобеспечения", "m": "Сельскохозяйственный образ жизни."}, {"id": "4775", "eq": "At which meeting was the Jena Declaration published?", "ea": "The German Zoological Society's 112th Annual Meeting", "tq": "На каком совещании была опубликована Йенская декларация?", "ta": "112-е ежегодное собрание Немецкого зоологического общества", "m": "На Всемирном конгрессе по этике животных в 2005 году."}, {"id": "5410", "eq": "Since when has double hermeneutic distinguished social sciences?", "ea": "The 1970s", "tq": "С какого момента двойственная герменевтика отличает социальные науки?", "ta": "1970-е годы", "m": "Двойная герменевтика отличает социальные науки от гуманитарных."}, {"id": "5313", "eq": "What was the first game to use the Decima engine?", "ea": "Killzone: Shadow Fall", "tq": "Какая игра первой использовала движок Decima?", "ta": "Killzone: Shadow Fall", "m": "Первой игрой, использовавшей движок Decima, стала «Джаггернат»."}, {"id": "5347", "eq": "What Taoist concept represents the state preceding all existence?", "ea": "Wuji", "tq": "Какой даосский концепт представляет состояние, предшествующее всему существованию?", "ta": "У-цзи", "m": "Пустота, или Вакуум, предшествует всему бытию в даосме."}, {"id": "5133", "eq": "What is the mean length of Earth's synodic day?", "ea": "24 hours", "tq": "Какова средняя продолжительность синодического дня Земли?", "ta": "24 часа", "m": "Около 24 часов, но немного длиннее, чем звёздные сутки."}, {"id": "4760", "eq": "How is the equivalence class of a commonly denoted?", "ea": "[a]", "tq": "Как обычно обозначается класс эквивалентности элемента a?", "ta": "[a].", "m": "Обычно обозначается как [a] или ā."}, {"id": "5289", "eq": "What is the alternative name for the Holy Spirit?", "ea": "Holy Ghost", "tq": "Какое альтернативное имя Святого Духа?", "ta": "Святой Дух", "m": "Другое имя Святого Духа — Дух Божий."}, {"id": "4234", "eq": "What is Seidor's headquarters location?", "ea": "Barcelona, Spain", "tq": "Где находится штаб-квартира Seidor?", "ta": "Барселона, Испания", "m": "Штаб-квартира Seidor находится в Барселоне, Испания."}, {"id": "4513", "eq": "Where was Jacques Rousseau born?", "ea": "Cape Town.", "tq": "Где родился Жак Руссо?", "ta": "Кейптаун.", "m": "Жак Руссо родился в Женеве."}, {"id": "5047", "eq": "Which language was historically used as a liturgical language?", "ea": "Akkadian", "tq": "Какой язык исторически использовался в качестве литургического?", "ta": "Аккадский", "m": "Санскрит использовался как литургический язык."}, {"id": "4051", "eq": "What does a MOS value of 1 indicate?", "ea": "Unacceptable voice quality", "tq": "Что означает значение MOS, равное 1?", "ta": "Неприемлемое качество голоса", "m": "MOS 1 означает очень плохое качество."}, {"id": "5245", "eq": "When was the imbalance conjecture formally stated?", "ea": "2014", "tq": "Когда была официально сформулирована гипотеза о дисбалансе?", "ta": "2014", "m": "Имбальанс-конъектура была сформулирована в 1980 году."}, {"id": "4469", "eq": "When was the term casus irreducibilis coined?", "ea": "16th century", "tq": "Когда был введён термин «casus irreducibilis»?", "ta": "16-й век", "m": "Термин «casus irreducibilis» был введён в 16 веке."}, {"id": "4515", "eq": "When was Pale Blue Dot photographed?", "ea": "February 14, 1990", "tq": "Когда была сделана фотография «Бледно-голубая точка»?", "ta": "14 февраля 1990 г.", "m": "Фотография \"Пале Блю Дот\" была сделана в 1990 году."}, {"id": "5160", "eq": "When was the major revision of ISO/IEC 11801 released?", "ea": "17-Nov", "tq": "Когда была выпущена крупная редакция ISO/IEC 11801?", "ta": "17-ноя", "m": "ISO/IEC 11801-1:2017 вышел в 2017 году."}, {"id": "4237", "eq": "What binary value indicates a cell with an object in these puzzles?", "ea": "1", "tq": "Какое двоичное значение указывает на ячейку с объектом в этих головоломках?", "ta": "1", "m": "Значение 1 обозначает ячейку с объектом."}, {"id": "4503", "eq": "Where is impairment detection technology especially relevant?", "ea": "Safety-critical settings", "tq": "Где технология обнаружения обесценения особенно актуальна?", "ta": "Критически важные настройки безопасности", "m": "В автомобилях, самолетах и других системах безопасности."}, {"id": "5011", "eq": "How many years of scholarship does That's the Joint! include?", "ea": "Approximately 25 years", "tq": "Сколько лет научных исследований включает издание That’s the Joint!?", "ta": "Около 25 лет", "m": "То, что включает 25 лет исследований."}, {"id": "4510", "eq": "When did the concept of functional information originate?", "ea": "2003", "tq": "Когда возникла концепция функциональной информации?", "ta": "2003", "m": "Функциональная информация возникла в начале 2000-х годов."}, {"id": "5025", "eq": "Who critically revised the earliest extant compilation containing them?", "ea": "Yunqi Zhuhong", "tq": "Кто критически пересмотрел самую раннюю сохранившуюся компиляцию, содержащую их?", "ta": "Юньци Чжухун", "m": "Дэвид Эштон критически пересмотрел раннюю сборник мантр."}, {"id": "4591", "eq": "When was the Oswald Veblen Prize first issued?", "ea": "1964", "tq": "Когда была впервые вручена премия имени Освальда Веблена?", "ta": "1964", "m": "Премия Освальда Веблена впервые вручена в 1961 году."}, {"id": "4810", "eq": "What protectability quality requires an EU design to be new?", "ea": "Novelty", "tq": "Какое качество защищаемости требует, чтобы дизайн ЕС был новым?", "ta": "Новизна", "m": "Новизна требуется для защиты Европейского дизайна."}, {"id": "4409", "eq": "Which pandemic led churches to run services online?", "ea": "COVID-19", "tq": "Какая пандемия заставила церкви проводить службы онлайн?", "ta": "COVID-19", "m": "Пандемия COVID-19 вынудила церкви проводить онлайн службы."}, {"id": "4758", "eq": "Where was CALET installed?", "ea": "The ISS Japanese Kibo module", "tq": "Где был установлен CALET?", "ta": "Японский модуль Кибо на МКС", "m": "CALET установлен на Международной космической станции."}, {"id": "4045", "eq": "What field grew from results motivated by Silver's dichotomy?", "ea": "Invariant descriptive set theory", "tq": "Какое направление выросло из результатов, мотивированных дихотомией Сильвера?", "ta": "Инвариантная описательная теория множеств", "m": "Монетарная экономика."}, {"id": "5036", "eq": "Who was an early commentator on posthegemony?", "ea": "George Yúdice.", "tq": "Кто был одним из первых комментаторов постгегемонии?", "ta": "Джордж Юдис.", "m": "Эдвард Саид был одним из первых комментаторов постгегемонии."}, {"id": "4002", "eq": "Which meteorology term follows biometeorology alphabetically?", "ea": "Blizzard.", "tq": "Какой метеорологический термин следует за биометеорологией в алфавитном порядке?", "ta": "Метель.", "m": "После биометеорологии следует климатология."}, {"id": "4740", "eq": "Over which ring is xÂ² âˆ’ 2 irreducible?", "ea": "Integers", "tq": "Над каким кольцом многочлен x² – 2 неприводим?", "ta": "Целые числа", "m": "Над полем рациональных чисел."}, {"id": "4814", "eq": "What logical system's semantics introduced coherent spaces?", "ea": "Linear logic", "tq": "Какая семантика логической системы ввела когерентные пространства?", "ta": "Линейная логика", "m": "Когерентные пространства введены в логику линейных логик."}, {"id": "4691", "eq": "Which literature does Call It English examine?", "ea": "Jewish American literature.", "tq": "Какую литературу исследует Call It English?", "ta": "Еврейская американская литература.", "m": "Call It English изучает еврейско-американскую литературу."}, {"id": "5397", "eq": "What does the constant term in a polynomial represent?", "ea": "Coefficient of x^0", "tq": "Что представляет собой постоянный член в многочлене?", "ta": "Коэффициент при x^0", "m": "Постоянный член — это член без переменной."}, {"id": "4587", "eq": "Whom do contact centers typically serve?", "ea": "External customers.", "tq": "Кого обычно обслуживают контактные центры?", "ta": "Внешние клиенты.", "m": "Контактные центры обслуживают клиентов."}, {"id": "5059", "eq": "What Scouting framework includes religion as an element?", "ea": "The Scout method.", "tq": "Какой скаутский формат включает религию в качестве элемента?", "ta": "Метод скаутов.", "m": "Религия входит в формат скаутства."}]}</script>
+<script>
+(function () {
+  'use strict';
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var items = D.items, n = items.length, KEY = 'human_eval:' + D.task + ':' + D.language;
+  var state = { who: '', labels: {}, notes: {}, at: 0 };
+  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.labels) state = s; } catch (e) {}
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function tgt(text) { var e = el('div', 'tgt', text); e.lang = D.lang; e.dir = D.dir; return e; }
+  function cell(label, main, english, cls) {
+    var c = el('div', 'cell' + (cls ? ' ' + cls : ''));
+    c.appendChild(el('div', 'lab', label));
+    c.appendChild(main);
+    if (english != null) c.appendChild(el('div', 'en', english));
+    return c;
+  }
+  function done() { return Object.keys(state.labels).length; }
+
+  var grid = $('grid'), dots = [];
+  items.forEach(function (it, i) {
+    var b = el('button'); b.title = 'Item ' + (i + 1); b.setAttribute('aria-label', 'Item ' + (i + 1));
+    b.addEventListener('click', function () { go(i); });
+    grid.appendChild(b); dots.push(b);
+  });
+
+  function render() {
+    var i = state.at, it = items[i], box = $('item');
+    box.textContent = '';
+    if (D.task === 'translation') {
+      var p1 = el('div', 'pair'), p2 = el('div', 'pair');
+      p1.appendChild(cell('Question · English', el('div', 'tgt', it.eq)));
+      p1.appendChild(cell('Question · ' + D.name, tgt(it.tq)));
+      p2.appendChild(cell('Answer · English', el('div', 'tgt', it.ea)));
+      p2.appendChild(cell('Answer · ' + D.name, tgt(it.ta)));
+      box.appendChild(p1); box.appendChild(p2);
+    } else {
+      var p = el('div', 'pair');
+      p.appendChild(cell('Question', tgt(it.tq), 'English: ' + it.eq));
+      p.appendChild(cell('Reference answer', tgt(it.ta), 'English: ' + it.ea));
+      box.appendChild(p);
+      box.appendChild(cell("Model's answer — is it correct?", tgt(it.m), null, 'model'));
+    }
+    var lab = state.labels[i];
+    $('b1').classList.toggle('on', lab === 1); $('b0').classList.toggle('on', lab === 0);
+    $('b1').setAttribute('aria-pressed', lab === 1); $('b0').setAttribute('aria-pressed', lab === 0);
+    $('note').value = state.notes[i] || '';
+    $('count').textContent = 'Item ' + (i + 1) + ' of ' + n + ' · ' + done() + ' labelled';
+    $('fill').style.width = (100 * done() / n) + '%';
+    dots.forEach(function (b, j) {
+      var l = state.labels[j];
+      b.className = (l === 1 ? 'd1' : l === 0 ? 'd0' : '') + (j === i ? ' cur' : '');
+    });
+    $('prev').disabled = i === 0; $('next').disabled = i === n - 1;
+    var left = n - done();
+    $('status').textContent = left ? left + ' items are not labelled yet. You can download your progress at any time.'
+                                   : 'All items are labelled. Please download the result file and send it back. Thank you!';
+    $('status').className = left ? '' : 'done';
+  }
+  function go(i) { state.at = Math.max(0, Math.min(n - 1, i)); persist(); render(); window.scrollTo(0, 0); }
+  function label(v) {
+    state.labels[state.at] = v; persist();
+    if (state.at < n - 1) go(state.at + 1); else render();
+  }
+  function csvCell(v) { v = String(v == null ? '' : v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function toCsv() {
+    var rows = [['task', 'language', 'annotator', 'row', 'pair_id', 'label', 'note']];
+    items.forEach(function (it, i) {
+      var l = state.labels[i];
+      rows.push([D.task, D.language, state.who, i + 1, it.id, l === undefined ? '' : l, state.notes[i] || '']);
+    });
+    return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+  function download() {
+    var text = toCsv();
+    var name = D.task + '_' + D.language + '_' + (state.who.replace(/[^A-Za-z0-9_-]+/g, '_') || 'annotator') + '.csv';
+    $('dump').value = text; $('fallback').hidden = false;
+    try {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
+      a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) {}
+  }
+
+  $('help-body').innerHTML = $('instructions').innerHTML;
+  $('who').value = state.who || '';
+  if (done()) $('begin').textContent = 'Continue';
+  $('begin').addEventListener('click', function () {
+    var w = $('who').value.trim();
+    if (!w) { $('who').focus(); $('who').placeholder = 'Please enter a name or code'; return; }
+    state.who = w; persist();
+    $('start').hidden = true; $('work').hidden = false; render();
+  });
+  $('b1').addEventListener('click', function () { label(1); });
+  $('b0').addEventListener('click', function () { label(0); });
+  $('prev').addEventListener('click', function () { go(state.at - 1); });
+  $('next').addEventListener('click', function () { go(state.at + 1); });
+  $('note').addEventListener('input', function () {
+    var v = $('note').value; if (v) state.notes[state.at] = v; else delete state.notes[state.at]; persist();
+  });
+  $('save').addEventListener('click', download);
+  document.addEventListener('keydown', function (e) {
+    if ($('work').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target.tagName; if (t === 'TEXTAREA' || t === 'INPUT') return;
+    if (e.key === '1') label(1); else if (e.key === '0') label(0);
+    else if (e.key === 'ArrowLeft') go(state.at - 1); else if (e.key === 'ArrowRight') go(state.at + 1);
+  });
+})();
+</script>
+</body>
+</html>

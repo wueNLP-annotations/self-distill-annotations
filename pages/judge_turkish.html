@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer check · Turkish</title>
+<style>
+:root { --bg:#f5f5f2; --card:#ffffff; --ink:#1c1c1a; --mute:#6b6b66; --line:#deded8;
+        --accent:#2f5d8a; --yes:#2e7d4f; --no:#b3413a; --hi:#fff6d8; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#18181a; --card:#232326; --ink:#ececea; --mute:#a0a09a; --line:#3a3a3f;
+          --accent:#8ab4e0; --yes:#5fbf85; --no:#e8766e; --hi:#3a3520; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+       font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font-size: 1.25rem; margin: 0 0 2px; }
+.sub { color: var(--mute); font-size: .9rem; margin-bottom: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 4px; }
+.bar div { height: 100%; background: var(--accent); width: 0; }
+.top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.count { font-variant-numeric: tabular-nums; color: var(--mute); }
+.pair { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+.cell { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.lab { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-bottom: 4px; }
+.tgt { font-size: 1.2rem; line-height: 1.7; }
+.en { color: var(--mute); font-size: .92rem; margin-top: 6px; }
+.model { background: var(--hi); border-color: var(--accent); margin-bottom: 14px; }
+.btns { display:flex; gap: 12px; flex-wrap: wrap; }
+button { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--card);
+         color: var(--ink); padding: 9px 16px; cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.choice { flex: 1 1 200px; padding: 16px; font-size: 1.1rem; font-weight: 600; border-width: 2px; }
+.choice.yes { border-color: var(--yes); color: var(--yes); }
+.choice.no { border-color: var(--no); color: var(--no); }
+.choice.yes.on { background: var(--yes); color: #fff; }
+.choice.no.on { background: var(--no); color: #fff; }
+kbd { font: .8rem ui-monospace, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; margin-left: 6px; opacity: .8; }
+textarea, input[type=text] { font: inherit; width: 100%; border: 1px solid var(--line); border-radius: 8px;
+         padding: 8px 10px; background: var(--card); color: var(--ink); }
+textarea { min-height: 44px; margin-top: 12px; resize: vertical; }
+.nav { display:flex; justify-content:space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.grid { display:grid; grid-template-columns: repeat(25, 1fr); gap: 3px; margin-top: 10px; }
+.grid button { padding: 0; height: 18px; border-radius: 3px; font-size: 0; }
+.grid .d1 { background: var(--yes); border-color: var(--yes); }
+.grid .d0 { background: var(--no); border-color: var(--no); }
+.grid .cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.warn { color: var(--no); }
+details summary { cursor: pointer; color: var(--accent); }
+ul { padding-left: 1.2em; } li { margin-bottom: 6px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Answer check · Turkish</h1>
+  <div class="sub">100 items · about 30–45 minutes · your progress is saved in this browser</div>
+
+  <section id="start" class="card">
+    <div id="instructions"><p>Each item shows a question, its reference answer, and an answer written by an AI model, all in
+Turkish. The English original of the question and reference answer is shown for orientation.
+Decide whether the <b>model's answer</b> is factually correct.</p>
+<ul>
+<li><b>Correct (1):</b> the model's answer gives the same fact as the reference answer, or another
+answer to the question that is clearly true and equally specific. Different wording, a full sentence
+in place of a single word, and extra correct detail are all fine. A less detailed answer is correct
+if it still answers the question truthfully.</li>
+<li><b>Incorrect (0):</b> the model's answer states a different or wrong fact, contradicts the
+reference answer, does not answer the question, or is too vague for a question that has one exact
+answer (a name, a year, a number).</li>
+</ul>
+<p>Judge only whether the fact is right, not the style or grammar of the answer.
+The note field is optional; use it when you were unsure.</p>
+<p>Please do not use AI assistants.</p></div>
+    <p><b>How it works:</b> click a button or press <kbd>1</kbd> (correct) or <kbd>0</kbd> (incorrect);
+    the next item appears. Use <kbd>←</kbd> <kbd>→</kbd> or the coloured squares to go back and change a label.
+    When all items are labelled, download the result file and send it back.</p>
+    <label for="who"><b>Your name or annotator code</b></label>
+    <input type="text" id="who" autocomplete="off">
+    <div class="nav"><span></span><button class="primary" id="begin">Start</button></div>
+  </section>
+
+  <section id="work" hidden>
+    <div class="card">
+      <div class="top"><span class="count" id="count"></span>
+        <details id="help"><summary>Instructions</summary><div id="help-body"></div></details></div>
+      <div class="bar"><div id="fill"></div></div>
+      <div class="grid" id="grid" aria-label="All items"></div>
+    </div>
+    <div class="card">
+      <div id="item"></div>
+      <div class="btns">
+        <button class="choice no" id="b0">Incorrect <kbd>0</kbd></button>
+        <button class="choice yes" id="b1">Correct <kbd>1</kbd></button>
+      </div>
+      <textarea id="note" placeholder="Note (optional)" aria-label="Note"></textarea>
+      <div class="nav">
+        <button id="prev">← Back</button>
+        <button id="next">Next →</button>
+      </div>
+    </div>
+    <div class="card">
+      <div id="status"></div>
+      <div class="nav"><span></span><button class="primary" id="save">Download result file</button></div>
+      <div id="fallback" hidden>
+        <p>If no file was downloaded, copy all of the text below and send it back:</p>
+        <textarea id="dump" readonly style="min-height:160px"></textarea>
+      </div>
+    </div>
+  </section>
+</main>
+<script id="data" type="application/json">{"task": "judge", "language": "turkish", "name": "Turkish", "lang": "tr", "dir": "ltr", "items": [{"id": "4611", "eq": "What equation represents the total number of fowls purchased?", "ea": "x + y + z = 100", "tq": "Hangi denklem satın alınan toplam kümes hayvanı sayısını temsil eder?", "ta": "x + y + z = 100", "m": "Toplam kümes hayvanı sayısı, 100'e eşittir."}, {"id": "5424", "eq": "Who introduced the term voluntarism?", "ea": "Ferdinand TÃ¶nnies", "tq": "İradecilik terimini kim ortaya attı?", "ta": "Ferdinand Tönnies", "m": "İradecilik terimini Immanuel Kant ortaya koydu."}, {"id": "5274", "eq": "What cooperative mode do multiple NFPs operate in?", "ea": "Swarm of NFPs", "tq": "Birden fazla NFP'nin çalıştığı işbirliği modu hangisidir?", "ta": "NFP'lerin Sürüsü", "m": "Çoklu NFP, koordineli uçuş modunda çalışır."}, {"id": "5210", "eq": "Which belief system rejects redemptive violence?", "ea": "Pacifism", "tq": "Hangi inanç sistemi kurtarıcı şiddeti reddeder?", "ta": "Pasifizm", "m": "Hinduizm, kurtarıcı şiddeti reddeder."}, {"id": "4857", "eq": "What unique vocabulary did Gisela Colon develop?", "ea": "Organic Minimalism", "tq": "Gisela Colon hangi özgün yaklaşımı geliştirdi?", "ta": "Organic Minimalism", "m": "Gisela Colon, Organic Minimalism'ı geliştirdi."}, {"id": "4817", "eq": "Which group of practitioners formalized the Agile principles?", "ea": "The Agile Alliance", "tq": "Hangi uygulayıcı grubu Agile prensiplerini resmi hale getirdi?", "ta": "Agile Alliance", "m": "Agile, kullanıcılar tarafından tanımlanmıştır."}, {"id": "4084", "eq": "Who proved the incompleteness theorems?", "ea": "Kurt Gödel", "tq": "Kim eksiklik teoremlerini ispatlamıştır?", "ta": "Kurt Gödel", "m": "Kurt Gödel, eksiklik teoremlerini ispatladı."}, {"id": "5275", "eq": "What style of language does Meitei philosophy use?", "ea": "Simple language", "tq": "Meitei felsefesi hangi dil tarzını kullanır?", "ta": "Basit dil", "m": "Meitei felsefesi, Meitei dili kullanır."}, {"id": "5290", "eq": "Who championed the Logic of the Pure Idea?", "ea": "Hegel", "tq": "Kim Saf Fikir Mantığını savundu?", "ta": "Hegel", "m": "Aristoteles."}, {"id": "4769", "eq": "What afterlife belief did the Spiritualism movement espouse?", "ea": "Awareness persists beyond death", "tq": "Spiritüalizm hareketi hangi ahiret inancını benimsemiştir?", "ta": "Bilinç ölümden sonra da devam eder", "m": "Ruhların ölüden sonra yaşamaya devam ettiğine inanır."}, {"id": "4090", "eq": "When was the worldâ€™s first RSE conference held?", "ea": "16-Sep", "tq": "Dünyanın ilk RSE konferansı ne zaman düzenlendi?", "ta": "16-Eyl", "m": "2011 yılında."}, {"id": "5182", "eq": "What is an invertible element in a ring called?", "ea": "Unit", "tq": "Bir halkada terslenebilir bir elemana ne denir?", "ta": "Birim", "m": "Birim eleman, tersi olan bir elemandır."}, {"id": "4730", "eq": "What is crucial for the success of any AI system?", "ea": "Appropriate algorithm selection", "tq": "Herhangi bir yapay zeka sisteminin başarısı için ne önemlidir?", "ta": "Uygun algoritma seçimi", "m": "Veri kalitesi ve uygun algoritmalar kritik öneme sahiptir."}, {"id": "4357", "eq": "What is the purpose of path protection in telecommunications?", "ea": "To protect against inevitable failures on service providers' network.", "tq": "Telekomünikasyonda yol korumasının amacı nedir?", "ta": "Servis sağlayıcılarının ağında kaçınılmaz arızalara karşı korumak.", "m": "Ağdaki veri iletimini kesintilerden korumayı amaçlar."}, {"id": "4962", "eq": "In which direction does Miller's algorithm calculate solutions?", "ea": "Backward", "tq": "Miller’ın algoritması çözümleri hangi yönde hesaplar?", "ta": "Geriye doğru.", "m": "Geriye doğru, çözümleri yinelemeli olarak hesaplar."}, {"id": "4684", "eq": "What is a system of equations called if it has at least one solution?", "ea": "consistent", "tq": "Bir denklem sisteminin en az bir çözümü varsa buna ne denir?", "ta": "tutarlı", "m": "Denklem sistemi tutarlıdır."}, {"id": "4489", "eq": "How many related meanings does object model have in computing?", "ea": "Two", "tq": "Nesne modelinin bilişimde kaç tane ilgili anlamı vardır?", "ta": "İki", "m": "Nesne modelinin bilişimde üç temel anlamı vardır."}, {"id": "4505", "eq": "What is another name for Western esotericism?", "ea": "Western mystery tradition", "tq": "Batı ezoterizminin başka bir adı nedir?", "ta": "Batı gizem geleneği", "m": "Batı ezoterizmi, Hermetik ezoterizm olarak da bilinir."}, {"id": "5383", "eq": "Which project's banners are recommended for relevant pages?", "ea": "WikiProject Law", "tq": "Hangi projenin afişleri ilgili sayfalar için öneriliyor?", "ta": "WikiProject Law", "m": "Index of Law Articles."}, {"id": "4805", "eq": "What kind of inferences does non-monotonic logic represent?", "ea": "Defeasible inferences.", "tq": "Non-monotonic mantık hangi tür çıkarımları temsil eder?", "ta": "Çürütülebilir çıkarımlar.", "m": "Eksik bilgilerle geçici sonuçlar çıkarır."}, {"id": "4476", "eq": "Who served as president when COV\u0026R was formally constituted in 1991?", "ea": "Raymund Schwager", "tq": "COV\u0026R'nin 1991 yılında resmen kurulduğu sırada başkan olarak kim görev yaptı?", "ta": "Raymund Schwager", "m": "1991 yılında COV\u0026R'ün başkanı Robert Ellwood oldu."}, {"id": "5161", "eq": "Which programming language's SDK is offered by Vortex Studio?", "ea": "C++", "tq": "Vortex Studio hangi programlama dilinin SDK'sını sunuyor?", "ta": "C++", "m": "C++."}, {"id": "4415", "eq": "What process must the delaying party partly control?", "ea": "Decision-making", "tq": "Geciktiren tarafın kısmen kontrol etmesi gereken süreç nedir?", "ta": "Karar verme", "m": "İletişim süreci."}, {"id": "5026", "eq": "Which attribute signifies complete benevolence?", "ea": "Omnibenevolence", "tq": "Hangi özellik tam iyilikseverliği ifade eder?", "ta": "Her Şeye Kadir Olma", "m": "Epicürusunun mutluluk kavramı."}, {"id": "4756", "eq": "What do the eight nayikas represent regarding their hero?", "ea": "Eight states relative to her hero", "tq": "Sekiz nayika, kahramanlarıyla ilişkileri bakımından neyi temsil eder?", "ta": "Kahramanına göre sekiz hâl", "m": "Ashta Nayika, aşk ve ilişki türlerini temsil eder."}, {"id": "4142", "eq": "What organizational label feature can bookmark managers provide?", "ea": "Tagging", "tq": "Yer imi yöneticilerinin sağlayabileceği organizasyonel etiketleme özelliği nedir?", "ta": "Etiketleme", "m": "Klasörler ve etiketler kullanarak yer imlerini düzenler."}, {"id": "4421", "eq": "What grounds a table's existence in the standard example?", "ea": "Its atoms.", "tq": "Standart örnekte bir masanın varlığını ne temellendirir?", "ta": "Onun atomları.", "m": "Masanın varlığı, fiziksel gerçekliğe dayanır."}, {"id": "4649", "eq": "In which work does “Ghallughara” first occur?", "ea": "Ratan Singh Bhangu's Panth Prakash", "tq": "“Ghallughara” ilk kez hangi eserde geçer?", "ta": "Ratan Singh Bhangu'nun Panth Prakash'ı", "m": "Ghazali'nin \"İslam'ın İnançları\" eserinde."}, {"id": "4835", "eq": "Who led the workshop that developed WRAP?", "ea": "Mary Ellen Copeland", "tq": "WRAP'ı geliştiren atölyeyi kim yönetti?", "ta": "Mary Ellen Copeland", "m": "Mary Ellen Copeland, WRAP atölyesini yönetti."}, {"id": "5488", "eq": "What is the synonym for patience?", "ea": "forbearance", "tq": "Sabrın eşanlamlısı nedir?", "ta": "tahammül", "m": "Sabrın eş anlamlısı dayanıklılık veya ısrar."}, {"id": "5493", "eq": "From which website's community did CFAR originate?", "ea": "LessWrong.", "tq": "CFAR hangi web sitesinin topluluğundan ortaya çıkmıştır?", "ta": "DahaAzYanlış.", "m": "CFAR, Less Wrong'tan çıktı."}, {"id": "4942", "eq": "What academic milestone did Garontissa achieve?", "ea": "Second woman admitted to a Greek university", "tq": "Garontissa hangi akademik kilometre taşını başardı?", "ta": "Yunan üniversitesine kabul edilen ikinci kadın", "m": "Gerontissa Gavrielia, 1970'te doktora derecesi aldı."}, {"id": "5439", "eq": "What abbreviation is used for Extraterritorial Obligations?", "ea": "ETOs", "tq": "Extraterritorial Obligations için hangi kısaltma kullanılır?", "ta": "EİO'lar", "m": "EOT"}, {"id": "4886", "eq": "In which century was applied anthropology established in Europe?", "ea": "19th century", "tq": "Avrupa'da uygulamalı antropoloji hangi yüzyılda kurulmuştur?", "ta": "19. yüzyıl", "m": "19. yüzyılda."}, {"id": "5418", "eq": "What type of computational strategy is filter and refine?", "ea": "A two-stage approach", "tq": "Filtreleme ve iyileştirme nasıl bir hesaplama stratejisidir?", "ta": "İki aşamalı yaklaşım", "m": "Filtreleme ve iyileştirme, verileri azaltıp iyileştirir."}, {"id": "5360", "eq": "What three qualities does sophistication refer to?", "ea": "Refinement, good taste, and wisdom", "tq": "Sofistike olma hangi üç özelliğe atıfta bulunur?", "ta": "Zarafet, iyi zevk ve bilgelik", "m": "Zekâ, refah ve tarz."}, {"id": "4487", "eq": "What kind of knowledge resists easy codification?", "ea": "Tacit knowledge.", "tq": "Hangi tür bilgi kolay kodifikasyona direniyor?", "ta": "Zımni bilgi.", "m": "Kültürel bilgi."}, {"id": "5442", "eq": "Who proposed the holomovement?", "ea": "David Bohm.", "tq": "Holomovement'i kim önerdi?", "ta": "David Bohm.", "m": "Holomovement'i, fizikçi David Bohm önerdi."}, {"id": "4280", "eq": "How does clustering affect metastatic efficiency?", "ea": "It increases metastatic efficiency", "tq": "Kümeleşme metastatik verimliliği nasıl etkiler?", "ta": "Metastatik verimliliği artırır", "m": "Metastatik yayılma hızını artırır."}, {"id": "4856", "eq": "What is the largest branch of Buddhism?", "ea": "Mahayana", "tq": "Budizmin en büyük kolu nedir?", "ta": "Mahayana", "m": "Buddhism'in en büyük kolu Theravāda'dır."}, {"id": "4625", "eq": "Until when were NECA research results published?", "ea": "2005", "tq": "NECA araştırma sonuçları ne zamana kadar yayınlandı?", "ta": "2005", "m": "2023 yılına kadar."}, {"id": "4839", "eq": "When did the International Christian Church split from the ICOC?", "ea": "The early 2000s.", "tq": "Uluslararası Hıristiyan Kilisesi ne zaman ICOC'den ayrıldı?", "ta": "2000'lerin başı.", "m": "2000'de Uluslararası Hristiyan Kilisesi'nden ayrıldı."}, {"id": "4027", "eq": "After whom are Boseâ€“Mesner algebras named?", "ea": "R. C. Bose and Dale Marsh Mesner", "tq": "Bose-Mesner cebirleri kimin ardından adlandırılmıştır?", "ta": "R. C. Bose ve Dale Marsh Mesner", "m": "R. C. Bose ve D. K. Mesner'in adlarıyla anılır."}, {"id": "4067", "eq": "Who introduced the diamond principle?", "ea": "Ronald Jensen", "tq": "Elmas ilkesini kim ortaya koydu?", "ta": "Ronald Jensen", "m": "Ronald Jensen."}, {"id": "4893", "eq": "Under which heading does the Buddhism-related index place Abhayamudra?", "ea": "A", "tq": "Budizmle ilgili indeks, Abhayamudra'yı hangi başlık altında yerleştirir?", "ta": "A", "m": "Buddhism."}, {"id": "5363", "eq": "What was the Clark Collection originally called?", "ea": "Mechanical Wonderland", "tq": "Clark Koleksiyonu başlangıçta ne olarak adlandırılmıştı?", "ta": "Mekanik Harikalar Diyarı", "m": "Clark Mekanik Hareketler Koleksiyonu olarak adlandırıldı."}, {"id": "5331", "eq": "In what year was the CSDP certification program initially offered?", "ea": "2001", "tq": "CSDP sertifika programı ilk olarak hangi yılda sunulmuştur?", "ta": "2001", "m": "CSDP sertifikası 2001 yılında ilk kez sunuldu."}, {"id": "4983", "eq": "What name denotes Chinese theology's universal principle?", "ea": "Tian", "tq": "Çin teolojisinin evrensel ilkesini ne ad ifade eder?", "ta": "Tian", "m": "Tao, evrensel ilke olarak bilinir."}, {"id": "4271", "eq": "What interaction does ergonomics scientifically study?", "ea": "Humans interacting with other system elements.", "tq": "Ergonomi bilimsel olarak hangi etkileşimi inceler?", "ta": "İnsanların diğer sistem elemanlarıyla etkileşimi.", "m": "İnsan ve makine arasındaki etkileşim."}, {"id": "4644", "eq": "Under which license is VE-Suite available?", "ea": "GNU LGPL", "tq": "VE-Suite hangi lisans altında mevcuttur?", "ta": "GNU LGPL", "m": "Apache 2.0 lisansı altında."}, {"id": "5350", "eq": "Since when has research on religion and intelligence continued?", "ea": "The 1920s", "tq": "Dinin ve zekanın araştırılması ne zamandan beri devam ediyor?", "ta": "1920'ler", "m": "İki alanın araştırması 1990'larda başladı."}, {"id": "5170", "eq": "When were Lang factors introduced?", "ea": "1947", "tq": "Lang faktörleri ne zaman tanıtıldı?", "ta": "1947", "m": "1940'lı yıllarda."}, {"id": "4523", "eq": "What does metaphysics examine?", "ea": "Reality's most fundamental structure", "tq": "Metafizik neyi inceler?", "ta": "Gerçekliğin en temel yapısı", "m": "Varlık, gerçeklik ve temel ilkeleri inceler."}, {"id": "4310", "eq": "During which century was beauty increasingly sidelined in art?", "ea": "The twentieth century.", "tq": "Aşırı formalizm, anlamak için gereken her şeyi nerede konumlandırır?", "ta": "Yirminci yüzyıl.", "m": "Sanatın temelinde."}, {"id": "4318", "eq": "What does Stillness Speaks use instead of continuous prose?", "ea": "Verses on specific topics.", "tq": "Stillness Speaks, sürekli nesir yerine neyi kullanıyor?", "ta": "Belirli konulardaki dizeler.", "m": "Dinlenme."}, {"id": "4595", "eq": "What covenant do religious Jews observe through Judaism?", "ea": "The Mosaic covenant", "tq": "Dindar Yahudiler Yahudilik yoluyla hangi antlaşmayı gözlemektedir?", "ta": "Mozaik antlaşması", "m": "Dinî Yahudiler, Tanrı ile yapılan Ahit'i uygulamaktadır."}, {"id": "4316", "eq": "What does the first electronic-kit type build?", "ea": "A single device or system.", "tq": "İlk türdeki set neyi oluşturur?", "ta": "Tek bir cihaz veya sistem.", "m": "İlk set, davul seslerini elektronik olarak taklit eder."}, {"id": "4377", "eq": "What semantics framework was motivated by discourse?", "ea": "Dynamic semantics.", "tq": "Hangi semantik çerçeve, söylem tarafından motive edildi?", "ta": "Dinamik semantik.", "m": "Söylem, anlambilim çerçevesiyle ilgilidir."}, {"id": "5147", "eq": "What entertainment application is highlighted in VR?", "ea": "video games", "tq": "VR'de hangi eğlence uygulaması öne çıkarılıyor?", "ta": "video oyunları", "m": "Oyun."}, {"id": "4290", "eq": "When was the term Black fatigue coined?", "ea": "2020.", "tq": "Siyah yorgunluk terimi ne zaman ortaya çıkmıştır?", "ta": "2020.", "m": "1960'lar."}, {"id": "4939", "eq": "How many stages are in the typical SDLC?", "ea": "Six", "tq": "Tipik SDLC'de kaç aşama vardır?", "ta": "Altı", "m": "SDLC genellikle 5 aşamadan oluşur."}, {"id": "4024", "eq": "How many well preserved natural mummies of Maronite villagers exist?", "ea": "Eight", "tq": "Kaç tane iyi korunmuş doğal Maruni köylü mumyası vardır?", "ta": "Sekiz", "m": "İki."}, {"id": "4935", "eq": "What number is the print within Los caprichos?", "ea": "Number 43.", "tq": "Los caprichos içinde hangi numarada yer alır?", "ta": "Sayı 43.", "m": "\"Los Caprichos\" numarası 43'tür."}, {"id": "5233", "eq": "Before which year were writings about Mormons mostly anti-Mormon?", "ea": "1903", "tq": "Mormonlar hakkında yazılanların çoğu anti-Mormon olan yıl hangisidir?", "ta": "1903", "m": "1830."}, {"id": "4964", "eq": "How is a monomial in several indeterminates defined?", "ea": "x1^(d1)...xn^(dn) with nonnegative exponents", "tq": "Birçok belirsizde bir monom nasıl tanımlanır?", "ta": "x1^(d1)...xn^(dn) ile negatif olmayan üsler", "m": "Bir monom, değişkenlerin üslerinin çarpımıdır."}, {"id": "5351", "eq": "What period of US crime-rate change motivated the theory?", "ea": "1947 to 1974", "tq": "Hangi ABD suç oranı değişim dönemi bu teoriyi motive etti?", "ta": "1947'den 1974'e kadar", "m": "1960'lar."}, {"id": "4923", "eq": "What is another term for a subsistence pattern?", "ea": "Subsistence strategy.", "tq": "Bir geçim modelinin başka bir terimi nedir?", "ta": "Geçim stratejisi.", "m": "İşlem tarzı"}, {"id": "4775", "eq": "At which meeting was the Jena Declaration published?", "ea": "The German Zoological Society's 112th Annual Meeting", "tq": "Jena Bildirgesi hangi toplantıda yayınlanmıştır?", "ta": "Alman Zooloji Derneği'nin 112. Yıllık Toplantısı", "m": "Jena Bildirgesi, 2001'deki Jena Konferansı'nda yayınlandı."}, {"id": "5410", "eq": "Since when has double hermeneutic distinguished social sciences?", "ea": "The 1970s", "tq": "Çift hermenötik, sosyal bilimler arasında ne zamandan beri ayrım yaratmıştır?", "ta": "1970'ler", "m": "Çift hermenötik, 1970'lerde ortaya çıktı."}, {"id": "5313", "eq": "What was the first game to use the Decima engine?", "ea": "Killzone: Shadow Fall", "tq": "Decima motorunu kullanan ilk oyun hangisiydi?", "ta": "Killzone: Shadow Fall", "m": "İlk Decima motoru oyunu *Killzone: Shadow Fall* oldu."}, {"id": "5347", "eq": "What Taoist concept represents the state preceding all existence?", "ea": "Wuji", "tq": "Taoist düşüncede varoluşun öncesindeki durumu hangi kavram ifade eder?", "ta": "Wuji", "m": "Tao."}, {"id": "5133", "eq": "What is the mean length of Earth's synodic day?", "ea": "24 hours", "tq": "Dünyanın sinerjik gününün ortalama uzunluğu nedir?", "ta": "24 saat", "m": "24 saat."}, {"id": "4760", "eq": "How is the equivalence class of a commonly denoted?", "ea": "[a]", "tq": "a elemanının eşdeğerlik sınıfı genellikle nasıl gösterilir?", "ta": "[a].", "m": "[a]"}, {"id": "5289", "eq": "What is the alternative name for the Holy Spirit?", "ea": "Holy Ghost", "tq": "Kutsal Ruh'un alternatif adı nedir?", "ta": "Kutsal Ruh", "m": "Parakletos, Ruh'un başka bir adıdır."}, {"id": "4234", "eq": "What is Seidor's headquarters location?", "ea": "Barcelona, Spain", "tq": "Seidor'un merkezi nerede?", "ta": "Barselona, İspanya", "m": "Seidor, İtalya'da merkezidir."}, {"id": "4513", "eq": "Where was Jacques Rousseau born?", "ea": "Cape Town.", "tq": "Jacques Rousseau nerede doğdu?", "ta": "Cape Town.", "m": "Cenevre, İsviçre'de doğdu."}, {"id": "5047", "eq": "Which language was historically used as a liturgical language?", "ea": "Akkadian", "tq": "Hangi dil tarihsel olarak liturjik bir dil olarak kullanılmıştır?", "ta": "Akadca", "m": "Latince."}, {"id": "4051", "eq": "What does a MOS value of 1 indicate?", "ea": "Unacceptable voice quality", "tq": "MOS değeri 1 neyi gösterir?", "ta": "Kabul edilemez ses kalitesi", "m": "MOS değeri 1, en kötü ses kalitesini gösterir."}, {"id": "5245", "eq": "When was the imbalance conjecture formally stated?", "ea": "2014", "tq": "Dengesizlik varsayımı ne zaman resmen ifade edilmiştir?", "ta": "2014", "m": "1980'de."}, {"id": "4469", "eq": "When was the term casus irreducibilis coined?", "ea": "16th century", "tq": "Casus irreducibilis terimi ne zaman ortaya çıkmıştır?", "ta": "16. yüzyıl", "m": "16. yüzyılda ortaya çıkmıştır."}, {"id": "4515", "eq": "When was Pale Blue Dot photographed?", "ea": "February 14, 1990", "tq": "Soluk Mavi Nokta ne zaman fotoğraflandı?", "ta": "14 Şubat 1990", "m": "1990 yılında."}, {"id": "5160", "eq": "When was the major revision of ISO/IEC 11801 released?", "ea": "17-Nov", "tq": "ISO/IEC 11801'in büyük revizyonu ne zaman yayınlandı?", "ta": "17-Kas", "m": "ISO/IEC 11801'in önemli revizyonu 2017'de yayınlandı."}, {"id": "4237", "eq": "What binary value indicates a cell with an object in these puzzles?", "ea": "1", "tq": "Bu bulmacalarda bir nesne içeren hücreyi gösteren ikili değer nedir?", "ta": "1", "m": "1, hücrede nesne varsa."}, {"id": "4503", "eq": "Where is impairment detection technology especially relevant?", "ea": "Safety-critical settings", "tq": "Zayıflama tespit teknolojisi özellikle nerede önemlidir?", "ta": "Güvenlik açısından kritik ayarlar", "m": "Yalnızca bir taraftan ses alındığında."}, {"id": "5011", "eq": "How many years of scholarship does That's the Joint! include?", "ea": "Approximately 25 years", "tq": "That's the Joint! kaç yıllık akademik araştırmayı içerir?", "ta": "Yaklaşık 25 yıl", "m": "20 yıldan fazla akademik araştırmayı kapsıyor."}, {"id": "4510", "eq": "When did the concept of functional information originate?", "ea": "2003", "tq": "Fonksiyonel bilgi kavramı ne zaman ortaya çıkmıştır?", "ta": "2003", "m": "1960'lar."}, {"id": "5025", "eq": "Who critically revised the earliest extant compilation containing them?", "ea": "Yunqi Zhuhong", "tq": "Onları içeren en eski mevcut derlemeyi eleştirel olarak kim gözden geçirdi?", "ta": "Yunqi Zhuhong", "m": "Karl Popper"}, {"id": "4591", "eq": "When was the Oswald Veblen Prize first issued?", "ea": "1964", "tq": "Oswald Veblen Ödülü ilk ne zaman verildi?", "ta": "1964", "m": "1950 yılında verildi."}, {"id": "4810", "eq": "What protectability quality requires an EU design to be new?", "ea": "Novelty", "tq": "Bir AB tasarımının yeni olması için hangi koruma kalitesi gereklidir?", "ta": "Yenilik", "m": "Yeni olmalı ve ayırt edici nitelikte olmalıdır."}, {"id": "4409", "eq": "Which pandemic led churches to run services online?", "ea": "COVID-19", "tq": "Hangi salgın kiliselerin ayinleri çevrimiçi olarak yürütmesine neden oldu?", "ta": "COVID-19", "m": "Koronavirüs salgını."}, {"id": "4758", "eq": "Where was CALET installed?", "ea": "The ISS Japanese Kibo module", "tq": "CALET nerede kuruldu?", "ta": "Uluslararası Uzay İstasyonu Japon Kibo modülü", "m": "Uluslararası Uzay İstasyonunda kuruldu."}, {"id": "4045", "eq": "What field grew from results motivated by Silver's dichotomy?", "ea": "Invariant descriptive set theory", "tq": "Silver ikileminden esinlenen sonuçlardan hangi alan gelişti?", "ta": "Değişmez tanımlayıcı küme teorisi", "m": "Bilgisayar bilimi."}, {"id": "5036", "eq": "Who was an early commentator on posthegemony?", "ea": "George Yúdice.", "tq": "Posthegemonya hakkında erken dönem yorumcularından biri kimdi?", "ta": "George Yúdice.", "m": "Foucault"}, {"id": "4002", "eq": "Which meteorology term follows biometeorology alphabetically?", "ea": "Blizzard.", "tq": "Hangi meteoroloji terimi, biyometeorolojinin alfabetik olarak ardından gelir?", "ta": "Kar fırtınası.", "m": "Klimatoloji."}, {"id": "4740", "eq": "Over which ring is xÂ² âˆ’ 2 irreducible?", "ea": "Integers", "tq": "x² - 2 hangi halka üzerinde indirgenemezdir?", "ta": "Tamsayılar", "m": "Rasyonel sayılar üzerinde indirgenemezdir."}, {"id": "4814", "eq": "What logical system's semantics introduced coherent spaces?", "ea": "Linear logic", "tq": "Hangi mantıksal sistemin semantiği koherent uzayları tanıttı?", "ta": "Doğrusal mantık.", "m": "Koherent uzay, lineer mantığın semantiğini tanımlar."}, {"id": "4691", "eq": "Which literature does Call It English examine?", "ea": "Jewish American literature.", "tq": "Hangi edebiyatı Call It English inceler?", "ta": "Yahudi Amerikan edebiyatı.", "m": "Edebiyat, Yahudi-Amerikan edebiyatını inceler."}, {"id": "5397", "eq": "What does the constant term in a polynomial represent?", "ea": "Coefficient of x^0", "tq": "Bir polinomdaki sabit terim neyi temsil eder?", "ta": "x^0 Katsayısı", "m": "Sabit terim, polinomun sıfır dereceli terimidir."}, {"id": "4587", "eq": "Whom do contact centers typically serve?", "ea": "External customers.", "tq": "Müşteri iletişim merkezleri genellikle kime hizmet verir?", "ta": "Dış müşteriler.", "m": "Müşterilere ve işletmelere hizmet ederler."}, {"id": "5059", "eq": "What Scouting framework includes religion as an element?", "ea": "The Scout method.", "tq": "Hangi izcilik çerçevesi dini bir unsur olarak içerir?", "ta": "İzcilik yöntemi.", "m": "Scouting, dini değerleri ve inancı teşvik eder."}]}</script>
+<script>
+(function () {
+  'use strict';
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var items = D.items, n = items.length, KEY = 'human_eval:' + D.task + ':' + D.language;
+  var state = { who: '', labels: {}, notes: {}, at: 0 };
+  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.labels) state = s; } catch (e) {}
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function tgt(text) { var e = el('div', 'tgt', text); e.lang = D.lang; e.dir = D.dir; return e; }
+  function cell(label, main, english, cls) {
+    var c = el('div', 'cell' + (cls ? ' ' + cls : ''));
+    c.appendChild(el('div', 'lab', label));
+    c.appendChild(main);
+    if (english != null) c.appendChild(el('div', 'en', english));
+    return c;
+  }
+  function done() { return Object.keys(state.labels).length; }
+
+  var grid = $('grid'), dots = [];
+  items.forEach(function (it, i) {
+    var b = el('button'); b.title = 'Item ' + (i + 1); b.setAttribute('aria-label', 'Item ' + (i + 1));
+    b.addEventListener('click', function () { go(i); });
+    grid.appendChild(b); dots.push(b);
+  });
+
+  function render() {
+    var i = state.at, it = items[i], box = $('item');
+    box.textContent = '';
+    if (D.task === 'translation') {
+      var p1 = el('div', 'pair'), p2 = el('div', 'pair');
+      p1.appendChild(cell('Question · English', el('div', 'tgt', it.eq)));
+      p1.appendChild(cell('Question · ' + D.name, tgt(it.tq)));
+      p2.appendChild(cell('Answer · English', el('div', 'tgt', it.ea)));
+      p2.appendChild(cell('Answer · ' + D.name, tgt(it.ta)));
+      box.appendChild(p1); box.appendChild(p2);
+    } else {
+      var p = el('div', 'pair');
+      p.appendChild(cell('Question', tgt(it.tq), 'English: ' + it.eq));
+      p.appendChild(cell('Reference answer', tgt(it.ta), 'English: ' + it.ea));
+      box.appendChild(p);
+      box.appendChild(cell("Model's answer — is it correct?", tgt(it.m), null, 'model'));
+    }
+    var lab = state.labels[i];
+    $('b1').classList.toggle('on', lab === 1); $('b0').classList.toggle('on', lab === 0);
+    $('b1').setAttribute('aria-pressed', lab === 1); $('b0').setAttribute('aria-pressed', lab === 0);
+    $('note').value = state.notes[i] || '';
+    $('count').textContent = 'Item ' + (i + 1) + ' of ' + n + ' · ' + done() + ' labelled';
+    $('fill').style.width = (100 * done() / n) + '%';
+    dots.forEach(function (b, j) {
+      var l = state.labels[j];
+      b.className = (l === 1 ? 'd1' : l === 0 ? 'd0' : '') + (j === i ? ' cur' : '');
+    });
+    $('prev').disabled = i === 0; $('next').disabled = i === n - 1;
+    var left = n - done();
+    $('status').textContent = left ? left + ' items are not labelled yet. You can download your progress at any time.'
+                                   : 'All items are labelled. Please download the result file and send it back. Thank you!';
+    $('status').className = left ? '' : 'done';
+  }
+  function go(i) { state.at = Math.max(0, Math.min(n - 1, i)); persist(); render(); window.scrollTo(0, 0); }
+  function label(v) {
+    state.labels[state.at] = v; persist();
+    if (state.at < n - 1) go(state.at + 1); else render();
+  }
+  function csvCell(v) { v = String(v == null ? '' : v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function toCsv() {
+    var rows = [['task', 'language', 'annotator', 'row', 'pair_id', 'label', 'note']];
+    items.forEach(function (it, i) {
+      var l = state.labels[i];
+      rows.push([D.task, D.language, state.who, i + 1, it.id, l === undefined ? '' : l, state.notes[i] || '']);
+    });
+    return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+  function download() {
+    var text = toCsv();
+    var name = D.task + '_' + D.language + '_' + (state.who.replace(/[^A-Za-z0-9_-]+/g, '_') || 'annotator') + '.csv';
+    $('dump').value = text; $('fallback').hidden = false;
+    try {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
+      a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) {}
+  }
+
+  $('help-body').innerHTML = $('instructions').innerHTML;
+  $('who').value = state.who || '';
+  if (done()) $('begin').textContent = 'Continue';
+  $('begin').addEventListener('click', function () {
+    var w = $('who').value.trim();
+    if (!w) { $('who').focus(); $('who').placeholder = 'Please enter a name or code'; return; }
+    state.who = w; persist();
+    $('start').hidden = true; $('work').hidden = false; render();
+  });
+  $('b1').addEventListener('click', function () { label(1); });
+  $('b0').addEventListener('click', function () { label(0); });
+  $('prev').addEventListener('click', function () { go(state.at - 1); });
+  $('next').addEventListener('click', function () { go(state.at + 1); });
+  $('note').addEventListener('input', function () {
+    var v = $('note').value; if (v) state.notes[state.at] = v; else delete state.notes[state.at]; persist();
+  });
+  $('save').addEventListener('click', download);
+  document.addEventListener('keydown', function (e) {
+    if ($('work').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target.tagName; if (t === 'TEXTAREA' || t === 'INPUT') return;
+    if (e.key === '1') label(1); else if (e.key === '0') label(0);
+    else if (e.key === 'ArrowLeft') go(state.at - 1); else if (e.key === 'ArrowRight') go(state.at + 1);
+  });
+})();
+</script>
+</body>
+</html>
