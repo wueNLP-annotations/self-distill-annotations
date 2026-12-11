@@ -48,6 +48,8 @@ textarea { min-height: 44px; margin-top: 12px; resize: vertical; }
 .grid .d1 { background: var(--yes); border-color: var(--yes); }
 .grid .d0 { background: var(--no); border-color: var(--no); }
 .grid .cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.notice { background: var(--hi); border: 1px solid var(--accent); border-radius: 8px; padding: 4px 14px; margin-bottom: 14px; }
+.notice:empty { display: none; }
 #send { margin-top: 6px; font-weight: 600; }
 #after a { display: inline-block; margin-top: 12px; padding: 12px 18px; border-radius: 8px; background: var(--accent);
            color: #fff; font-weight: 600; text-decoration: none; }
@@ -62,6 +64,12 @@ ul { padding-left: 1.2em; } li { margin-bottom: 6px; }
   <div class="sub">Part 1 of 2 · 100 items · your progress is saved in this browser</div>
 
   <section id="consent" class="card" hidden>
+    <div class="notice"><p><b>Save the link to this page now.</b> Bookmark it, or copy the address from the address bar and keep
+it somewhere. You do not have to finish in one go: you can close the page at any time and continue later,
+also on another day, by opening the saved link <b>in the same browser on the same device</b>. Your
+progress is kept there. Please do not use a private or incognito window.</p>
+<p>If Prolific shows the study as timed out in the meantime, please finish anyway: we will approve and pay
+your submission by hand.</p></div>
     <div id="consent-text"><h2>Information and consent</h2>
 <p><b>Multilingual Evaluation</b> We are researchers at Julius-Maximilians-Universität Würzburg. We study how well AI language models
 answer factual questions in different languages. For this we use a set of questions and answers that was
@@ -91,6 +99,12 @@ Prolific.</p></div>
   </section>
 
   <section id="start" class="card">
+    <div class="notice"><p><b>Save the link to this page now.</b> Bookmark it, or copy the address from the address bar and keep
+it somewhere. You do not have to finish in one go: you can close the page at any time and continue later,
+also on another day, by opening the saved link <b>in the same browser on the same device</b>. Your
+progress is kept there. Please do not use a private or incognito window.</p>
+<p>If Prolific shows the study as timed out in the meantime, please finish anyway: we will approve and pay
+your submission by hand.</p></div>
     <div id="instructions"><p>Each item shows a question and its answer in English, and their translation into Urdu.
 Decide whether the translation is correct.</p>
 <ul>
@@ -105,7 +119,7 @@ If you mark an item as incorrect, please say briefly what is wrong in the note f
 <p>Please do not use translation tools or AI assistants.</p></div>
     <p><b>How it works:</b> click a button or press <kbd>1</kbd> (correct) or <kbd>0</kbd> (incorrect);
     the next item appears. Use <kbd>←</kbd> <kbd>→</kbd> or the coloured squares to go back and change a label.
-    Your labels are sent automatically. Please use one browser window (not a private or incognito window) and finish in one sitting; short breaks are fine.</p>
+    Your labels are sent automatically.</p>
     <div id="who-box"><label for="who"><b>Your name or annotator code</b></label>
     <input type="text" id="who" autocomplete="off"></div>
     <div class="nav"><span></span><button class="primary" id="begin">Start</button></div>
